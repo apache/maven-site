@@ -12,8 +12,8 @@ It focuses on the [standard directory layout](https://maven.apache.org/guides/in
 
 Before starting this tutorial, you should have:
 
-- a basic understanding of what Maven is — see [What is Maven (for)?](what-is-maven.md)
-- Maven installed and available on your `PATH` — see [Installing Apache Maven](install-maven.md)
+- a basic understanding of what Maven is — see [What is Maven (for)?](../key-concepts/what-maven-is.md)
+- Maven installed and available on your `PATH` — see [Installing Apache Maven](../../about/installation.md)
 
 This guide does not assume you read other pages in order.
 If you landed here directly, read those two pages first.
