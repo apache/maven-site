@@ -41,8 +41,10 @@ Consolidated view for all LATEST plugins release is visible in a [daily generate
  
 ## Maven 4 Plan
 
-- In February 2024, Maven 4 after 4.0.0-alpha-12 will require Java 17 (as per [vote on the Mailing List](https://lists.apache.org/thread/bfkvvjftrxypp06yj8zj919fcz0dt2zt)).
-- Maven 4.0 is about opening the door for a more ecosystem independent development of Maven itself, without leaving the users behind. Therefor, Maven 3.x plugins are expected to be compatible with Maven 4.0. With the release of Maven 4.0, the Maven 4 plugin API [will only be experimental](https://lists.apache.org/thread.html/7dmfmy8hlvbtl7xlhfzz1mqwz08j61kw).
+- Since February 2024, Maven 4 after 4.0.0-alpha-12 requires Java 17 (as per [vote on the Mailing List](https://lists.apache.org/thread/bfkvvjftrxypp06yj8zj919fcz0dt2zt)).
+- Maven 4.0 is about opening the door for a more ecosystem independent development of Maven itself, without leaving the users behind.\
+  Therefore, Maven 3.x plugins are expected to be compatible with Maven 4.0, no need to create Maven 4 plugins yet and maintain parallel 3 and 4 branches, unless there is a strong reason to benefit from Maven 4 specific features.
+- With the release of Maven 4.0, the Maven 4 plugin API [is only experimental](https://lists.apache.org/thread.html/7dmfmy8hlvbtl7xlhfzz1mqwz08j61kw): only a few core Maven plugins like Maven Compiler Plugin have a separate -4.x branch to provide [enhanced Java Modules support](https://cwiki.apache.org/confluence/spaces/MAVEN/pages/393677487/Full+Java+Modules+Support+-+Current+State).
 - The next minor version of Maven 4 will be 4.2 to align Maven's version and model version ([ML discussion](https://lists.apache.org/thread.html/sloz0jopgvwtz29m6tkzx5k6tr22h4hc), [PR](https://github.com/apache/maven/pull/13656))
 
 ## Context
