@@ -23,12 +23,12 @@ This documentation centre is for those who are developing Maven plugins. This mi
 
 <!--TODO: callout-->
 
-**What is a Mojo?** A mojo is a **M**aven plain **O**ld **J**ava **O**bject. Each mojo is an executable _goal_ in Maven, and a plugin is a distribution of one or more related mojos.
+**What is a Mojo?** A mojo is a **M**aven plain **O**ld **J**ava **O**bject. Each Mojo is the code for a **goal** executable by Maven, and a plugin is a distribution of one or more related Mojos / goals.
 
 <!--TODO: tasks as buttons?-->
 - [Introduction to Plugin Development](../guides/introduction/introduction-to-plugins.html) - Introduction to concepts
-- [Your First Mojo](../guides/plugin/guide-java-plugin-development.html) - Learn how to write your first plugin
-- [Your First Report Mojo](../guides/plugin/guide-java-report-plugin-development.html) - Learn how to write your first reporting plugin
+- [Your First Mojo / goal](../guides/plugin/guide-java-plugin-development.html) - Learn how to write your first plugin with its first goal
+- [Your First Report Mojo / reporting goal](../guides/plugin/guide-java-report-plugin-development.html) - Learn how to write your first reporting plugin goal
 - [Writing Plugin Documentation](../guides/development/guide-plugin-documentation.html) - Learn how to write documentation for your plugin
 - [Testing your Plugin](./plugin-testing.html) - How to write tests for your plugins
 - [Common Bugs and Pitfalls](./common-bugs.html) - Overview of problematic coding patterns
