@@ -432,6 +432,11 @@ still honoured, and it is applied *before* the `httpConfiguration` headers, so a
 header set in both places takes its value from `httpConfiguration`. The one exception
 is `User-Agent` lookup, which consults `httpHeaders` first.
 
+Do not use `httpHeaders` to send an authentication token, for example a GitLab `Private-Token`:
+its values are not decrypted, and they are sent to any repository with the same server ID, whatever its host.
+Since Maven 3.10.3 and 4.0.0, use the server [`token`](../../settings.html#Server_Tokens) with the native HTTP
+transport instead. Wagon ignores `token`.
+
 ## Backoff on 429
 
 When the server answers `429 Too Many Requests`, the provider sleeps and retries,

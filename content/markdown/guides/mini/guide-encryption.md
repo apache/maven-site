@@ -123,6 +123,9 @@ Please note that password can contain any information outside of the curly brack
 </settings>
 ```
 
+Since Maven 3.10.3, a server [`token`](../../settings.html#Server_Tokens) can be encrypted the same way:
+put the output of `mvn --encrypt-password` in `<token>` instead of `<password>`.
+
 Then you can use, say, deploy plugin, to write to this server:
 
 ```

@@ -289,6 +289,47 @@ or deployed with the [Maven Deploy Plugin](/plugins/maven-deploy-plugin/). Plugi
 `settings.xml` directly, for example the [Maven Release Plugin](/plugins/maven-release-plugin/) for SCM credentials,
 are not affected by it.
 
+#### Server Tokens
+
+Since Maven 3.10.3 and 4.0.0 (settings model `1.4.0`), a server can authenticate with a `token`,
+for example a bearer token or a GitLab access token:
+
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.4.0 https://maven.apache.org/xsd/settings-1.4.0.xsd">
+  ...
+  <servers>
+    <server>
+      <id>company-releases</id>
+      <token>my_token</token>
+    </server>
+    <server>
+      <id>gitlab-maven</id>
+      <token>my_gitlab_token</token>
+      <tokenHeader>Private-Token</tokenHeader>
+    </server>
+  </servers>
+  ...
+</settings>
+```
+
+- **token**: The token to authenticate with. Without `tokenHeader`, it is sent as
+  `Authorization: Bearer <token>`, and `username` and `password` are ignored: Maven warns if they are set.
+  The `token` can be [encrypted](./guides/mini/guide-encryption.html) like a password.
+- **tokenHeader**: The name of the HTTP header the `token` is sent in as is, for example `Private-Token`,
+  `Job-Token` or `Deploy-Token` for GitLab. A header other than `Authorization` is sent together with the
+  `username` and `password`, if set. A name that is not a valid HTTP header name, or a header the transport
+  controls itself, such as `Host` or `Proxy-Authorization`, is reported as an error. A `tokenHeader` without
+  a `token` is reported as a warning.
+
+The token is sent with every request, only to the origin (scheme, host and port) of the repository, and only by
+the HTTP transports. The Wagon transport ignores it.
+Prefer it over setting the header with `httpHeaders` in the server `configuration`: those values are not
+decrypted, and they are sent to any repository with the same ID, whatever its host.
+
+Maven 3.10.2 and earlier warn about an `Unrecognised tag` and ignore `token` and `tokenHeader`, so the repository
+gets no credentials.
+
 #### Password Encryption
 
 Since Maven 2.1.0, server password and passphrase encryption is available and strongly encouraged:
