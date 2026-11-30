@@ -434,8 +434,8 @@ is `User-Agent` lookup, which consults `httpHeaders` first.
 
 Do not use `httpHeaders` to send an authentication token, for example a GitLab `Private-Token`:
 its values are not decrypted, and they are sent to any repository with the same server ID, whatever its host.
-Since Maven 3.10.3 and 4.0.0, use the server [`token`](../../settings.html#Server_Tokens) with the native HTTP
-transport instead. Wagon ignores `token`.
+Since Maven 3.10.3 and 4.0.0, use the server [`token` or `tokenHeaders`](../../settings.html#Server_Tokens) with
+the native HTTP transport instead. Wagon ignores them.
 
 ## Backoff on 429
 

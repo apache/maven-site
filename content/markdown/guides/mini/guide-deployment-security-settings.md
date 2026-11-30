@@ -46,7 +46,7 @@ Which settings are required will depend on the type of repository you are deploy
 ```
 
 Since Maven 3.10.3 and 4.0.0, a repository that expects a token, such as a bearer token or a GitLab
-`Private-Token`, `Job-Token` or `Deploy-Token`, can be given one with `token` and `tokenHeader`
+`Private-Token`, `Job-Token` or `Deploy-Token`, can be given one with `token` or `tokenHeaders`
 instead; see [Server Tokens](../../settings.html#Server_Tokens).
 
 For repository URLs, extensions and settings of the HTTP, FTP and SSH transports, see [Deploying over HTTP, FTP and SSH](./guide-deployment-transports.html).
