@@ -20,7 +20,8 @@ under the License.
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Doxia Documentation History
 
 - [LATEST](/doxia/doxia-archives/doxia-LATEST/)
-- **[2.2.0](/doxia/doxia/)**
+- **[current](/doxia/doxia/)**
+- [2.2.0](/doxia/doxia-archives/doxia-2.2.0/)
 - [2.1.0](/doxia/doxia-archives/doxia-2.1.0/)
 - [2.0.0](/doxia/doxia-archives/doxia-2.0.0/)
 - [1.11.1](/doxia/doxia-archives/doxia-1.11.1/)
@@ -33,3 +34,5 @@ under the License.
 - [1.4](/doxia/doxia-archives/doxia-1.4/)
 - [1.3](/doxia/doxia-archives/doxia-1.3/)
 - [1.2](/doxia/doxia-archives/doxia-1.2/)
+
+see also direct [archives directory](/doxia/doxia-archives/)
