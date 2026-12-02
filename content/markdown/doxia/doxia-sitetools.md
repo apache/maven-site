@@ -20,7 +20,8 @@ under the License.
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Doxia Site Tools Documentation History
 
 - [LATEST](/doxia/doxia-sitetools-archives/doxia-sitetools-LATEST/)
-- **[2.1.0](/doxia/doxia-sitetools/)**
+- **[current](/doxia/doxia-sitetools/)**
+- [2.1.0](/doxia/doxia-sitetools-archives/doxia-sitetools-2.1.0/)
 - [2.0.0](/doxia/doxia-sitetools-archives/doxia-sitetools-2.0.0/)
 - [1.11.1](/doxia/doxia-sitetools-archives/doxia-sitetools-1.11.1/)
 - [1.10](/doxia/doxia-sitetools-archives/doxia-sitetools-1.10/)
@@ -31,3 +32,5 @@ under the License.
 - [1.4](/doxia/doxia-sitetools-archives/doxia-sitetools-1.4/)
 - [1.3](/doxia/doxia-sitetools-archives/doxia-sitetools-1.3/)
 - [1.2](/doxia/doxia-sitetools-archives/doxia-sitetools-1.2/)
+
+see also direct [archives directory](/doxia/doxia-sitetools-archives/)

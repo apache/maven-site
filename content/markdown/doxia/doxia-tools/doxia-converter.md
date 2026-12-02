@@ -20,4 +20,7 @@ under the License.
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Doxia Converter Documentation History
 
 - [LATEST](/doxia/doxia-tools-archives/doxia-converter-LATEST/)
-- **[1.3](/doxia/doxia-tools/doxia-converter/)**
+- **[current](/doxia/doxia-tools/doxia-converter/)**
+- [1.3](/doxia/doxia-tools-archives/doxia-converter-1.3/)
+
+see also direct [archives directory](/doxia/doxia-tools-archives/)
