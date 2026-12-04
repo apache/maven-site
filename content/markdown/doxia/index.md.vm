@@ -32,7 +32,7 @@ Doxia is the document engine behind every Maven site. It reads the pages you wri
 XHTML and the reports that plugins generate, and turns them into HTML. When you run `mvn site`, the
 [Maven Site Plugin](/plugins/maven-site-plugin/) uses Doxia to do the work.
 
-The current release of [Doxia](./doxia/) is ${doxiaVersion}.
+The current release of [Doxia](./doxia/) is ${doxiaVersion} [<img src="/images/history-icon.svg" alt="History" width="15"/>](./doxia.html).
 
 <a id="Doxia_Reference_Pages"></a>
 
@@ -69,8 +69,8 @@ Doxia is released as three components.
 
 | Component | What it does |
 |---|---|
-| [Doxia](./doxia/) | The Sink API, the parsers and sinks for each format, and the macros. |
-| [Doxia Sitetools](./doxia-sitetools/) | The site model (`site.xml`) and the renderer that applies a skin to the pages. |
+| [Doxia](./doxia/) [<img src="/images/history-icon.svg" alt="History" width="15"/>](./doxia.html) | The Sink API, the parsers and sinks for each format, and the macros. |
+| [Doxia Sitetools](./doxia-sitetools/) [<img src="/images/history-icon.svg" alt="History" width="15"/>](./doxia-sitetools.html) | The site model (`site.xml`) and the renderer that applies a skin to the pages. |
 | [Doxia Tools](./doxia-tools/) | Stand-alone tools, such as the [Doxia Converter](./doxia-tools/doxia-converter/index.html), which converts a document from one format to another. |
 
 All components are published to Maven Central under the `org.apache.maven.doxia` group ID, see

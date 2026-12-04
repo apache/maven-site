@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Doxia Site Tools Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Doxia Sitetools Documentation History
 
 - [LATEST](/doxia/doxia-sitetools-archives/doxia-sitetools-LATEST/)
 - **[current](/doxia/doxia-sitetools/)**
