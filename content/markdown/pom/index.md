@@ -32,4 +32,4 @@ Common configurations are provided in parent POMs
 | [ `Maven Shared Components`](/pom/maven-shared-components/) | Maven Shared Components configuration. |
 | [ `Maven Skins`](/pom/skins/)                               | Maven Skins configuration.             |
 
-Parent POMs reference documentations are [archived here](../pom-archives/).
+Parent POMs reference documentations are [archived here <img src="/images/history-icon.svg" alt="History" width="15"/>](../pom-archives/).

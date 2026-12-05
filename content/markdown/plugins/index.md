@@ -102,7 +102,7 @@ To see the most up-to-date list browse the Maven repository, specifically the [`
 
 There are also some sandbox plugins into our [source repository](https://svn.apache.org/repos/asf/maven/sandbox/trunk/plugins).
 
-Previous archived versions of plugins reference documentations are [located here](../plugins-archives/).
+Previous archived versions of plugins reference documentations are [located here <img src="/images/history-icon.svg" alt="History" width="15"/>](../plugins-archives/).
 
 ## Retired
 
