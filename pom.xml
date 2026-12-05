@@ -138,6 +138,7 @@
               <exclude>content/resources/atr/templates/**</exclude>
               <exclude>.github/accessibility/package*.json</exclude>
               <exclude>.github/accessibility/node_modules/**</exclude>
+              <exclude>src/archives/*.html</exclude>
             </inputExcludes>
           </configuration>
           <executions>
@@ -414,6 +415,34 @@
                   <goal>java</goal>
                 </goals>
                 <phase>test</phase>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <profile>
+      <id>archives</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>dev.jbang</groupId>
+            <artifactId>jbang-maven-plugin</artifactId>
+            <version>0.0.8</version>
+            <executions>
+              <execution>
+                <id>archives</id>
+                <goals>
+                  <goal>run</goal>
+                </goals>
+                <phase>pre-site</phase>
+                <configuration>
+                  <script>${project.basedir}/src/archives/ConfigureArchivesApacheIndex.java</script>
+                  <jbangargs>
+                    <arg>--verbose</arg>
+                  </jbangargs>
+                </configuration>
               </execution>
             </executions>
           </plugin>
