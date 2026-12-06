@@ -19,12 +19,13 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Clean Plugin Documentation History
 
-- [LATEST](/plugins-archives/maven-clean-plugin-LATEST/)
 - [LATEST-4.x](/plugins-archives/maven-clean-plugin-LATEST-4.x/)
-- **[current](/plugins/maven-clean-plugin/)**
+- **[current-4.x](/plugins/maven-clean-plugin-4.x/)**
 - [4.0.0-beta-3](/plugins-archives/maven-clean-plugin-4.0.0-beta-3/)
 - [4.0.0-beta-2](/plugins-archives/maven-clean-plugin-4.0.0-beta-2/)
 - [4.0.0-beta-1](/plugins-archives/maven-clean-plugin-4.0.0-beta-1/)
+- [LATEST](/plugins-archives/maven-clean-plugin-LATEST/)
+- **[current](/plugins/maven-clean-plugin/)**
 - [3.5.0](/plugins-archives/maven-clean-plugin-3.5.0/)
 - [3.4.1](/plugins-archives/maven-clean-plugin-3.4.1/)
 - [3.4.0](/plugins-archives/maven-clean-plugin-3.4.0/)

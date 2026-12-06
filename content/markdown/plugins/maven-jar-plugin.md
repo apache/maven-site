@@ -19,11 +19,12 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Jar Plugin Documentation History
 
-- [LATEST](/plugins-archives/maven-jar-plugin-LATEST/)
 - [LATEST-4.x](/plugins-archives/maven-jar-plugin-LATEST-4.x/)
-- **[current](/plugins/maven-jar-plugin/)**
+- **[current-4.x](/plugins/maven-jar-plugin-4.x/)**
 - [4.0.0-beta-2](/plugins-archives/maven-jar-plugin-4.0.0-beta-2/)
 - [4.0.0-beta-1](/plugins-archives/maven-jar-plugin-4.0.0-beta-1/)
+- [LATEST](/plugins-archives/maven-jar-plugin-LATEST/)
+- **[current](/plugins/maven-jar-plugin/)**
 - [3.5.1](/plugins-archives/maven-jar-plugin-3.5.1/)
 - [3.5.0](/plugins-archives/maven-jar-plugin-3.5.0/)
 - [3.4.2](/plugins-archives/maven-jar-plugin-3.4.2/)
