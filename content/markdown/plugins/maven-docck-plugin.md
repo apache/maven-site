@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Docck Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Docck Plugin (RETIRED) Documentation History
 
 - **[current](/plugins/maven-docck-plugin/)**
 - [1.2](/plugins-archives/maven-docck-plugin-1.2/)

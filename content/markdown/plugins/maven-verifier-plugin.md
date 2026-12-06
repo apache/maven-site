@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Verifier Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Verifier Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-verifier-plugin-LATEST/)
 - **[current](/plugins/maven-verifier-plugin/)**
 - [1.1](/plugins-archives/maven-verifier-plugin-1.1/)
 - [1.0](/plugins-archives/maven-verifier-plugin-1.0/)

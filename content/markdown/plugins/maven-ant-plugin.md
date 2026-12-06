@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Ant Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Ant Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-ant-plugin-LATEST/)
 - **[current](/plugins/maven-ant-plugin/)**
 - [2.4](/plugins-archives/maven-ant-plugin-2.4/)
 - [2.3](/plugins-archives/maven-ant-plugin-2.3/)

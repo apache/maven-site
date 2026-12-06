@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Model Converter Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Model Converter (RETIRED) Documentation History
 
 - **[current](/shared/maven-model-converter/)**
 - [2.3](/shared-archives/maven-model-converter-2.3/)

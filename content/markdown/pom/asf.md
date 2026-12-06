@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> AST Parent POM Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> ASF Parent POM Documentation History
 
 - [LATEST](/pom-archives/asf-LATEST/)
 - **[current](/pom/asf/)**

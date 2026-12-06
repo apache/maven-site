@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Linkcheck Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Linkcheck Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-linkcheck-plugin-LATEST/)
 - **[current](/plugins/maven-linkcheck-plugin/)**
 - [1.2](/plugins-archives/maven-linkcheck-plugin-1.2/)
 - [1.1](/plugins-archives/maven-linkcheck-plugin-1.1/)

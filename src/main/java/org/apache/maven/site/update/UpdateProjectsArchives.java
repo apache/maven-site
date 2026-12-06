@@ -178,6 +178,11 @@ public class UpdateProjectsArchives {
             current = extract(CURRENT_PATTERN, content, current);
         }
 
+        if (versions.stream().noneMatch(v -> v.startsWith("LATEST")) && !componentName.endsWith(" (RETIRED)")) {
+            // no LATEST archive: component is retired
+            componentName += " (RETIRED)";
+        }
+
         String dirPrefix = archives + (unprefixed ? "" : component + '-');
         StringBuilder history = new StringBuilder();
         List<String> remaining = new ArrayList<>(versions);

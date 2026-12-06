@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Patch Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Patch Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-patch-plugin-LATEST/)
 - **[current](/plugins/maven-patch-plugin/)**
 - [1.3](/plugins-archives/maven-patch-plugin-1.3/)
 - [1.2](/plugins-archives/maven-patch-plugin-1.2/)

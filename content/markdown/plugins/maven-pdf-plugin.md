@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Pdf Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Pdf Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-pdf-plugin-LATEST/)
 - **[current](/plugins/maven-pdf-plugin/)**
 - [1.6.2](/plugins-archives/maven-pdf-plugin-1.6.2/)
 - [1.6.1](/plugins-archives/maven-pdf-plugin-1.6.1/)

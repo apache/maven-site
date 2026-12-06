@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Idea Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Idea Plugin (RETIRED) Documentation History
 
 - **[current](/plugins/maven-idea-plugin/)**
 - [2.2.1](/plugins-archives/maven-idea-plugin-2.2.1/)

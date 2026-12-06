@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Repository Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Repository Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-repository-plugin-LATEST/)
 - **[current](/plugins/maven-repository-plugin/)**
 - [2.4](/plugins-archives/maven-repository-plugin-2.4/)
 - [2.3.1](/plugins-archives/maven-repository-plugin-2.3.1/)

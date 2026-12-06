@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Stylus Skin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Stylus Skin (RETIRED) Documentation History
 
-- [LATEST](/skins-archives/maven-stylus-skin-LATEST/)
 - **[current](/skins/maven-stylus-skin/)**
 - [1.5](/skins-archives/maven-stylus-skin-1.5/)
 - [1.4](/skins-archives/maven-stylus-skin-1.4/)

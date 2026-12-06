@@ -17,7 +17,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven One Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven One Plugin (RETIRED) Documentation History
 
 - **[current](/plugins/maven-one-plugin/)**
 - [1.3](/plugins-archives/maven-one-plugin-1.3/)

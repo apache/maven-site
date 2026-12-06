@@ -120,6 +120,7 @@ Everything from step 1 that changes the Git repository has to be merged **before
    3. Remove from `Source Repository`
       1. [https://maven.apache.org/scm.html](https://maven.apache.org/scm.html) (includes the plantUML diagram)
       2. [https://github.com/apache/maven-sources](https://github.com/apache/maven-sources), moving the entry from `default.xml` to `retired.xml` and removing the matching `<module>` from the aggregator pom. Both, or the aggregator build breaks for everyone who syncs the manifest.
+   4. remove `-LATEST` directory from [site publication](/developers/website/deploy-component-reference-documentation.html) svn https://svn.apache.org/repos/asf/maven/website/components/
 4. Do some PMC tasks, or ask PMC to do:
    1. Remove distribution from current [dist area](https://dist.apache.org/repos/dist/release/maven/) (history remains available in [archive](https://archive.apache.org/dist/maven/)). This needs to be done by PMC members. Remove the `.asc` and `.sha512` files as well as the archive itself. Leaving them behind publishes    a signature for a file that no longer exists.
    2. Update board report. This needs to be done by PMC members.

@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Reactor Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Reactor Plugin (REACTOR) (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-reactor-plugin-LATEST/)
 - **[current](/plugins/maven-reactor-plugin/)**
 - [1.1](/plugins-archives/maven-reactor-plugin-1.1/)
 
