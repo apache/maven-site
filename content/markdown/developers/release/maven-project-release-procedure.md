@@ -61,7 +61,11 @@ We maintain release notes at **GitHub**. We use **release-drafter** to help prep
 
 Execute the **Release Drafter** workflow on **GitHub** to regenerate draft of release notes if labels were changed.
 
-You should **disable** **Release Drafter** workflow on **GitHub** to avoid adding new items to the release notes after the vote starts and before the release notes are published. Follow [Disabling and enabling a workflow](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow)
+When the release is done with [ATR](#release-with-the-apache-trusted-releases-atr), the **Release Drafter** workflow
+does not update the release notes draft while a release candidate is voted on or the release is not yet announced in `ATR`,
+so items merged in that time are not added to the release notes. You do not need to disable the workflow.
+
+When the release is done without `ATR`, you should **disable** **Release Drafter** workflow on **GitHub** to avoid adding new items to the release notes after the vote starts and before the release notes are published. Follow [Disabling and enabling a workflow](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow)
 
 ## Check the GitHub milestone
 
@@ -261,9 +265,10 @@ Once the release is deemed fit for public consumption it can be transferred to a
 
    Check version and tag fulfilled in release notes - if not match with published release adjust it.
 
-   Note: PR merged after release but before publishing can add next items to release notes draft.
+   Note: Without `ATR`, PR merged after release but before publishing can add next items to release notes draft.
 
    Enable **Release Drafter** workflow on **GitHub** if was disabled during vote.
+   With `ATR`, the workflow starts the draft for the next version after the release is announced in `ATR`.
 
 4. Wait for everything to sync
 
