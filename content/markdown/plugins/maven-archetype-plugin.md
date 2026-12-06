@@ -19,7 +19,17 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Archetype Plugin Documentation History
 
-- **[current](/plugins/maven-archetype-plugin/)**
-- [1.0-alpha-7](/plugins-archives/maven-archetype-plugin-1.0-alpha-7/)
+- [LATEST](/archetype-archives/archetype-LATEST/maven-archetype-plugin/)
+- **[current](/archetype/maven-archetype-plugin/)**
+- [3.4.1](/archetype-archives/archetype-3.4.1/maven-archetype-plugin/)
+- [3.4.0](/archetype-archives/archetype-3.4.0/maven-archetype-plugin/)
+- [3.3.1](/archetype-archives/archetype-3.3.1/maven-archetype-plugin/)
+- [3.2.1](/archetype-archives/archetype-3.2.1/maven-archetype-plugin/)
+- [3.1.2](/archetype-archives/archetype-3.1.2/maven-archetype-plugin/)
+- [3.0.1](/archetype-archives/archetype-3.0.1/maven-archetype-plugin/)
+- [2.4](/archetype-archives/archetype-2.4/maven-archetype-plugin/)
+- [2.3](/archetype-archives/archetype-2.3/maven-archetype-plugin/)
+- [2.2](/archetype-archives/archetype-2.2/maven-archetype-plugin/)
+- [2.1](/archetype-archives/archetype-2.1/maven-archetype-plugin/)
 
 see also direct [archives directory](/plugins-archives/)
