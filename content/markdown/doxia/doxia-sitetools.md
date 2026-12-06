@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/doxia/doxia-sitetools-archives/doxia-sitetools-LATEST/)
 - **[current](/doxia/doxia-sitetools/)**
+- [2.2.0](/doxia/doxia-sitetools-archives/doxia-sitetools-2.2.0/)
 - [2.1.0](/doxia/doxia-sitetools-archives/doxia-sitetools-2.1.0/)
 - [2.0.0](/doxia/doxia-sitetools-archives/doxia-sitetools-2.0.0/)
 - [1.11.1](/doxia/doxia-sitetools-archives/doxia-sitetools-1.11.1/)
