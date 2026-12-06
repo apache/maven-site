@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Application Skin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Application Skin (RETIRED) Documentation History
 
-- [LATEST](/skins-archives/maven-application-skin-LATEST/)
 - **[current](/skins/maven-application-skin/)**
 - [1.0](/skins-archives/maven-application-skin-1.0/)
 

@@ -26,10 +26,10 @@ Common configurations are provided in parent POMs
 | [ `ASF`](/pom/asf/)                                         | [<img src="/images/history-icon.svg" alt="History" width="15"/>](/pom/asf.html)   | 40          | 2026-09-17       | ASF wide configuration.                | [Git](https://gitbox.apache.org/repos/asf/maven-ant-plugin.git) / [GitHub](https://github.com/apache/maven-apache-parent/) | [GitHub](https://github.com/apache/maven-apache-parent/issues) |
 | [ `Maven Parent POMs`](/pom/maven/)                         | [<img src="/images/history-icon.svg" alt="History" width="15"/>](/pom/maven.html) | 50          | 2026-09-17       | Maven wide configuration.              | [Git](https://gitbox.apache.org/repos/asf/maven-parent.git) / [GitHub](https://github.com/apache/maven-parent/)            | [GitHub](https://github.com/apache/maven-parent/issues)        |
 
-| **Maven Parent POMs**                                       |                                                                                                     | **Parent POM Description**             |
-|:------------------------------------------------------------|:----------------------------------------------------------------------------------------------------|----------------------------------------|
-| [ `Maven Plugins`](/pom/maven-plugins/)                     | [<img src="/images/history-icon.svg" alt="History" width="15"/>](/pom/maven-plugins.html)           | Maven Plugins configuration.           |
-| [ `Maven Shared Components`](/pom/maven-shared-components/) | [<img src="/images/history-icon.svg" alt="History" width="15"/>](/pom/maven-shared-components.html) | Maven Shared Components configuration. |
-| [ `Maven Skins`](/pom/skins/)                               | [<img src="/images/history-icon.svg" alt="History" width="15"/>](/pom/skins.html)                   | Maven Skins configuration.             |
+| **Maven Parent POMs**                                             | **Parent POM Description**             |
+|:------------------------------------------------------------------|----------------------------------------|
+| [ `Maven Plugins`](/pom/maven/maven-plugins/)                     | Maven Plugins configuration.           |
+| [ `Maven Shared Components`](/pom/maven/maven-shared-components/) | Maven Shared Components configuration. |
+| [ `Maven Skins`](/pom/maven/skins/)                               | Maven Skins configuration.             |
 
 Parent POMs reference documentations are [archived here <img src="/images/history-icon.svg" alt="History" width="15"/>](../pom-archives/).

@@ -17,9 +17,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Eclipse Plugin Documentation History
+# <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Eclipse Plugin (RETIRED) Documentation History
 
-- [LATEST](/plugins-archives/maven-eclipse-plugin-LATEST/)
 - **[current](/plugins/maven-eclipse-plugin/)**
 - [2.10](/plugins-archives/maven-eclipse-plugin-2.10/)
 - [2.9](/plugins-archives/maven-eclipse-plugin-2.9/)
