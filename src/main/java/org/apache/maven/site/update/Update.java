@@ -30,8 +30,8 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
 /**
- * Updater for /plugins/index.md and /shared/index.md release data (version and day) against
- * effective site content.
+ * Updater for /plugins/index.md, /shared/index.md and /pom/index.md release data (version and day) against
+ * effective site content (in fact, list of directories is passed as args).
  * Fixes eventual check-index-page issues from
  * https://ci-maven.apache.org/job/Maven/job/maven-box/job/maven-dist-tool/job/master/site/dist-tool-check-errors.html
  */
