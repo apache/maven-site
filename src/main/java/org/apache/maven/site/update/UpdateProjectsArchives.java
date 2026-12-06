@@ -50,9 +50,11 @@ public class UpdateProjectsArchives {
 
     private static final Path TEMPLATE = Path.of("src/main/java/org/apache/maven/site/update/project-history.md");
 
-    private static final Pattern TITLE_PATTERN = Pattern.compile("^# <img [^>]*/> (.*) Documentation History$", Pattern.MULTILINE);
+    private static final Pattern TITLE_PATTERN =
+            Pattern.compile("^# <img [^>]*/> (.*) Documentation History$", Pattern.MULTILINE);
 
-    private static final Pattern ARCHIVES_PATTERN = Pattern.compile("see also direct \\[archives directory\\]\\(([^)]*)\\)");
+    private static final Pattern ARCHIVES_PATTERN =
+            Pattern.compile("see also direct \\[archives directory\\]\\(([^)]*)\\)");
 
     private static final Pattern CURRENT_PATTERN = Pattern.compile("\\*\\*\\[current\\]\\(([^)]*)\\)\\*\\*");
 
@@ -68,8 +70,7 @@ public class UpdateProjectsArchives {
         }
     }
 
-    private static Map<String, List<String>> processArchives(String component, String archivesUrl)
-            throws IOException {
+    private static Map<String, List<String>> processArchives(String component, String archivesUrl) throws IOException {
         System.out.println("- " + component + " = " + archivesUrl);
         Document doc = Jsoup.connect(archivesUrl).get();
 
@@ -146,7 +147,8 @@ public class UpdateProjectsArchives {
             md = md.resolve("doxia");
             urlPrefix = "/doxia/";
         }
-        // resolver-ant-tasks is archived in resolver-archives but published at https://maven.apache.org/resolver-ant-tasks/
+        // resolver-ant-tasks is archived in resolver-archives but published at
+        // https://maven.apache.org/resolver-ant-tasks/
         boolean inGroup = !group.equals(component) && !"resolver-ant-tasks".equals(component);
         if (inGroup) {
             md = md.resolve(group);
@@ -185,7 +187,7 @@ public class UpdateProjectsArchives {
                 history.append("- **[current](" + current + ")**\n");
                 currentAdded = true;
             }
-            history.append("- [" + version + "](" + dirPrefix + version+ "/)\n");
+            history.append("- [" + version + "](" + dirPrefix + version + "/)\n");
         }
         if (!currentAdded) {
             history.append("- **[current](" + current + ")**\n");
