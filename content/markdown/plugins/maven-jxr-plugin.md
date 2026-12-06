@@ -19,7 +19,16 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Jxr Plugin Documentation History
 
-- **[current](/plugins/maven-jxr-plugin/)**
-- [2.2](/plugins-archives/maven-jxr-plugin-2.2/)
+- [LATEST](/jxr-archives/jxr-LATEST/maven-jxr-plugin/)
+- **[current](/jxr/maven-jxr-plugin/)**
+- [3.6.0](/jxr-archives/jxr-3.6.0/maven-jxr-plugin/)
+- [3.5.0](/jxr-archives/jxr-3.5.0/maven-jxr-plugin/)
+- [3.4.0](/jxr-archives/jxr-3.4.0/maven-jxr-plugin/)
+- [3.3.2](/jxr-archives/jxr-3.3.2/maven-jxr-plugin/)
+- [3.2.0](/jxr-archives/jxr-3.2.0/maven-jxr-plugin/)
+- [3.1.1](/jxr-archives/jxr-3.1.1/maven-jxr-plugin/)
+- [3.0.0](/jxr-archives/jxr-3.0.0/maven-jxr-plugin/)
+- [2.5](/jxr-archives/jxr-2.5/maven-jxr-plugin/)
+- [2.4](/jxr-archives/jxr-2.4/maven-jxr-plugin/)
 
 see also direct [archives directory](/plugins-archives/)

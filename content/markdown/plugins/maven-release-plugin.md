@@ -19,10 +19,14 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Release Plugin Documentation History
 
-- **[current](/plugins/maven-release-plugin/)**
-- [2.3.2](/plugins-archives/maven-release-plugin-2.3.2/)
-- [2.2.2](/plugins-archives/maven-release-plugin-2.2.2/)
-- [2.1](/plugins-archives/maven-release-plugin-2.1/)
-- [2.0](/plugins-archives/maven-release-plugin-2.0/)
+- [LATEST](/maven-release-archives/maven-release-LATEST/maven-release-plugin/)
+- **[current](/maven-release/maven-release-plugin/)**
+- [3.3.1](/maven-release-archives/maven-release-3.3.1/maven-release-plugin/)
+- [3.3.0](/maven-release-archives/maven-release-3.3.0/maven-release-plugin/)
+- [3.2.0](/maven-release-archives/maven-release-3.2.0/maven-release-plugin/)
+- [3.1.1](/maven-release-archives/maven-release-3.1.1/maven-release-plugin/)
+- [3.0.1](/maven-release-archives/maven-release-3.0.1/maven-release-plugin/)
+- [2.5.3](/maven-release-archives/maven-release-2.5.3/maven-release-plugin/)
+- [2.4.2](/maven-release-archives/maven-release-2.4.2/maven-release-plugin/)
 
 see also direct [archives directory](/plugins-archives/)

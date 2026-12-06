@@ -25,10 +25,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -60,6 +62,25 @@ public class UpdateProjectsArchives {
 
     private static final String SVN_URL = "https://svn.apache.org/repos/asf/maven/website/components";
 
+    private static final String[] MULTI_MODULE = {
+        "archetype/maven-archetype-plugin",
+        "enforcer/maven-enforcer-plugin",
+        "jxr/maven-jxr-plugin",
+        "maven-release/maven-release-plugin",
+        "plugin-tools/maven-plugin-plugin",
+        "plugin-tools/maven-plugin-report-plugin",
+        "scm/maven-scm-plugin",
+        "surefire/maven-failsafe-plugin",
+        "surefire/maven-surefire-plugin",
+        "surefire/maven-surefire-report-plugin"
+    };
+
+    /** multi-module directory to its versions, like surefire -> [LATEST, 3.5.4, ...] */
+    private static final Map<String, List<String>> MULTI_MODULE_VERSIONS = new HashMap<>();
+
+    /** plugin from MULTI_MODULE to its own versions in plugins-archives, before it moved to a multi-module */
+    private static final Map<String, List<String>> PLUGINS_VERSIONS = new HashMap<>();
+
     public static void main(String[] args) throws IOException {
         Document doc = Jsoup.connect(SVN_URL + '/').get();
 
@@ -68,6 +89,34 @@ public class UpdateProjectsArchives {
             String component = href.substring(0, href.length() - "-archives/".length());
             processArchives(component, link.absUrl("href"));
         }
+
+        System.out.println("- multi-module plugins");
+        for (String multiModule : MULTI_MODULE) {
+            String dir = multiModule.substring(0, multiModule.indexOf('/'));
+            String plugin = multiModule.substring(dir.length() + 1);
+
+            // versions from plugins-archives, linked by default
+            List<String> versions = new ArrayList<>(PLUGINS_VERSIONS.getOrDefault(plugin, List.of()));
+            // versions from multi-module archives, with explicit link to the plugin module
+            Map<String, String> links = new HashMap<>();
+            for (String version : MULTI_MODULE_VERSIONS.getOrDefault(dir, List.of())) {
+                links.put(version, "/" + dir + "-archives/" + dir + '-' + version + '/' + plugin + '/');
+                if (!versions.contains(version)) {
+                    versions.add(version);
+                }
+            }
+            sortVersions(versions);
+
+            saveProject("plugins", plugin, false, versions, links, '/' + multiModule + '/');
+        }
+    }
+
+    private static boolean isMultiModuleDir(String dir) {
+        return Arrays.stream(MULTI_MODULE).anyMatch(mm -> mm.startsWith(dir + '/'));
+    }
+
+    private static boolean isMultiModulePlugin(String plugin) {
+        return Arrays.stream(MULTI_MODULE).anyMatch(mm -> mm.endsWith('/' + plugin));
     }
 
     private static Map<String, List<String>> processArchives(String component, String archivesUrl) throws IOException {
@@ -116,6 +165,14 @@ public class UpdateProjectsArchives {
         archives.values().forEach(UpdateProjectsArchives::sortVersions);
         for (Map.Entry<String, List<String>> entry : archives.entrySet()) {
             String c = entry.getKey();
+            if (isMultiModuleDir(component) && component.equals(c)) {
+                MULTI_MODULE_VERSIONS.put(component, entry.getValue());
+            }
+            if ("plugins".equals(component) && isMultiModulePlugin(c)) {
+                // saved later, once multi-module versions are known
+                PLUGINS_VERSIONS.put(c, entry.getValue());
+                continue;
+            }
             saveProject(component, c, unprefixed && component.equals(c), entry.getValue());
         }
         return archives;
@@ -140,6 +197,23 @@ public class UpdateProjectsArchives {
      * @param versions the versions, sorted
      */
     private static void saveProject(String group, String component, boolean unprefixed, List<String> versions)
+            throws IOException {
+        saveProject(group, component, unprefixed, versions, Map.of(), null);
+    }
+
+    /**
+     * Create or update the documentation history page of a component.
+     *
+     * @param links explicit links for some versions, overriding default link in archives directory
+     * @param forcedCurrent current documentation link to use instead of default or existing one, or {@code null}
+     */
+    private static void saveProject(
+            String group,
+            String component,
+            boolean unprefixed,
+            List<String> versions,
+            Map<String, String> links,
+            String forcedCurrent)
             throws IOException {
         Path md = Path.of("content", "markdown");
         String urlPrefix = "/";
@@ -177,13 +251,21 @@ public class UpdateProjectsArchives {
             archives = extract(ARCHIVES_PATTERN, content, archives);
             current = extract(CURRENT_PATTERN, content, current);
         }
+        if (forcedCurrent != null) {
+            current = forcedCurrent;
+        }
 
-        if (versions.stream().noneMatch(v -> v.startsWith("LATEST")) && !componentName.endsWith(" (RETIRED)")) {
+        boolean retired = versions.stream().noneMatch(v -> v.startsWith("LATEST"));
+        if (retired && !componentName.endsWith(" (RETIRED)")) {
             // no LATEST archive: component is retired
             componentName += " (RETIRED)";
+        } else if (!retired && componentName.endsWith(" (RETIRED)")) {
+            // LATEST archive (like a plugin moved to a multi-module): not retired
+            componentName = componentName.substring(0, componentName.length() - " (RETIRED)".length());
         }
 
         String dirPrefix = archives + (unprefixed ? "" : component + '-');
+        Function<String, String> link = v -> links.getOrDefault(v, dirPrefix + v + '/');
         StringBuilder history = new StringBuilder();
         List<String> remaining = new ArrayList<>(versions);
         if (remaining.remove("LATEST-4.x")) {
@@ -191,13 +273,13 @@ public class UpdateProjectsArchives {
             List<String> v4 = remaining.stream().filter(v -> v.startsWith("4.")).collect(Collectors.toList());
             remaining.removeAll(v4);
             String current4 = current.substring(0, current.length() - 1) + "-4.x/";
-            appendHistory(history, dirPrefix, List.of("LATEST-4.x"), "current-4.x", current4, v4);
+            appendHistory(history, link, List.of("LATEST-4.x"), "current-4.x", current4, v4);
         }
         // then LATEST* entries, current, and each other archived version
         List<String> latests =
                 remaining.stream().filter(v -> v.startsWith("LATEST")).collect(Collectors.toList());
         remaining.removeAll(latests);
-        appendHistory(history, dirPrefix, latests, "current", current, remaining);
+        appendHistory(history, link, latests, "current", current, remaining);
 
         String content = Files.readString(TEMPLATE)
                 .replace("COMPONENT_NAME", componentName)
@@ -210,17 +292,17 @@ public class UpdateProjectsArchives {
 
     private static void appendHistory(
             StringBuilder history,
-            String dirPrefix,
+            Function<String, String> link,
             List<String> latests,
             String currentLabel,
             String current,
             List<String> versions) {
         for (String latest : latests) {
-            history.append("- [" + latest + "](" + dirPrefix + latest + "/)\n");
+            history.append("- [" + latest + "](" + link.apply(latest) + ")\n");
         }
         history.append("- **[" + currentLabel + "](" + current + ")**\n");
         for (String version : versions) {
-            history.append("- [" + version + "](" + dirPrefix + version + "/)\n");
+            history.append("- [" + version + "](" + link.apply(version) + ")\n");
         }
     }
 

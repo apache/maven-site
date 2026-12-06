@@ -19,11 +19,19 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Surefire Report Plugin Documentation History
 
-- **[current](/plugins/maven-surefire-report-plugin/)**
-- [2.12.3](/plugins-archives/maven-surefire-report-plugin-2.12.3/)
-- [2.11](/plugins-archives/maven-surefire-report-plugin-2.11/)
-- [2.10](/plugins-archives/maven-surefire-report-plugin-2.10/)
-- [2.9](/plugins-archives/maven-surefire-report-plugin-2.9/)
-- [2.8](/plugins-archives/maven-surefire-report-plugin-2.8/)
+- [LATEST](/surefire-archives/surefire-LATEST/maven-surefire-report-plugin/)
+- **[current](/surefire/maven-surefire-report-plugin/)**
+- [3.6.0](/surefire-archives/surefire-3.6.0/maven-surefire-report-plugin/)
+- [3.6.0-M1](/surefire-archives/surefire-3.6.0-M1/maven-surefire-report-plugin/)
+- [3.5.6](/surefire-archives/surefire-3.5.6/maven-surefire-report-plugin/)
+- [3.5.5](/surefire-archives/surefire-3.5.5/maven-surefire-report-plugin/)
+- [3.5.4](/surefire-archives/surefire-3.5.4/maven-surefire-report-plugin/)
+- [3.4.0](/surefire-archives/surefire-3.4.0/maven-surefire-report-plugin/)
+- [3.3.1](/surefire-archives/surefire-3.3.1/maven-surefire-report-plugin/)
+- [3.2.5](/surefire-archives/surefire-3.2.5/maven-surefire-report-plugin/)
+- [3.1.2](/surefire-archives/surefire-3.1.2/maven-surefire-report-plugin/)
+- [3.0.0](/surefire-archives/surefire-3.0.0/maven-surefire-report-plugin/)
+- [2.22.2](/surefire-archives/surefire-2.22.2/maven-surefire-report-plugin/)
+- [2.21.0](/surefire-archives/surefire-2.21.0/maven-surefire-report-plugin/)
 
 see also direct [archives directory](/plugins-archives/)

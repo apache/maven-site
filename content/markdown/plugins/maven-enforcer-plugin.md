@@ -19,8 +19,19 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Enforcer Plugin Documentation History
 
-- **[current](/plugins/maven-enforcer-plugin/)**
-- [1.1](/plugins-archives/maven-enforcer-plugin-1.1/)
-- [1.0.1](/plugins-archives/maven-enforcer-plugin-1.0.1/)
+- [LATEST](/enforcer-archives/enforcer-LATEST/maven-enforcer-plugin/)
+- **[current](/enforcer/maven-enforcer-plugin/)**
+- [3.7.0](/enforcer-archives/enforcer-3.7.0/maven-enforcer-plugin/)
+- [3.6.3](/enforcer-archives/enforcer-3.6.3/maven-enforcer-plugin/)
+- [3.6.2](/enforcer-archives/enforcer-3.6.2/maven-enforcer-plugin/)
+- [3.6.1](/enforcer-archives/enforcer-3.6.1/maven-enforcer-plugin/)
+- [3.6.0](/enforcer-archives/enforcer-3.6.0/maven-enforcer-plugin/)
+- [3.5.0](/enforcer-archives/enforcer-3.5.0/maven-enforcer-plugin/)
+- [3.4.1](/enforcer-archives/enforcer-3.4.1/maven-enforcer-plugin/)
+- [3.3.0](/enforcer-archives/enforcer-3.3.0/maven-enforcer-plugin/)
+- [3.2.1](/enforcer-archives/enforcer-3.2.1/maven-enforcer-plugin/)
+- [3.1.0](/enforcer-archives/enforcer-3.1.0/maven-enforcer-plugin/)
+- [3.0.0](/enforcer-archives/enforcer-3.0.0/maven-enforcer-plugin/)
+- [1.4.1](/enforcer-archives/enforcer-1.4.1/maven-enforcer-plugin/)
 
 see also direct [archives directory](/plugins-archives/)
