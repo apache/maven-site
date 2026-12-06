@@ -19,12 +19,13 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Plugin Tools Documentation History
 
-- [LATEST](/plugin-tools-archives/plugin-tools-LATEST/)
 - [LATEST-4.x](/plugin-tools-archives/plugin-tools-LATEST-4.x/)
-- **[current](/plugin-tools/)**
+- **[current-4.x](/plugin-tools-4.x/)**
 - [4.0.0-beta-3](/plugin-tools-archives/plugin-tools-4.0.0-beta-3/)
 - [4.0.0-beta-2](/plugin-tools-archives/plugin-tools-4.0.0-beta-2/)
 - [4.0.0-beta-1](/plugin-tools-archives/plugin-tools-4.0.0-beta-1/)
+- [LATEST](/plugin-tools-archives/plugin-tools-LATEST/)
+- **[current](/plugin-tools/)**
 - [3.16.0](/plugin-tools-archives/plugin-tools-3.16.0/)
 - [3.15.2](/plugin-tools-archives/plugin-tools-3.15.2/)
 - [3.15.1](/plugin-tools-archives/plugin-tools-3.15.1/)

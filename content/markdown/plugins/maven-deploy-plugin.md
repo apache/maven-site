@@ -19,12 +19,13 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Deploy Plugin Documentation History
 
-- [LATEST](/plugins-archives/maven-deploy-plugin-LATEST/)
 - [LATEST-4.x](/plugins-archives/maven-deploy-plugin-LATEST-4.x/)
-- **[current](/plugins/maven-deploy-plugin/)**
+- **[current-4.x](/plugins/maven-deploy-plugin-4.x/)**
 - [4.0.0-beta-3](/plugins-archives/maven-deploy-plugin-4.0.0-beta-3/)
 - [4.0.0-beta-2](/plugins-archives/maven-deploy-plugin-4.0.0-beta-2/)
 - [4.0.0-beta-1](/plugins-archives/maven-deploy-plugin-4.0.0-beta-1/)
+- [LATEST](/plugins-archives/maven-deploy-plugin-LATEST/)
+- **[current](/plugins/maven-deploy-plugin/)**
 - [3.2.0](/plugins-archives/maven-deploy-plugin-3.2.0/)
 - [3.1.4](/plugins-archives/maven-deploy-plugin-3.1.4/)
 - [3.1.3](/plugins-archives/maven-deploy-plugin-3.1.3/)

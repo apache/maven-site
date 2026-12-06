@@ -178,20 +178,21 @@ public class UpdateProjectsArchives {
             current = extract(CURRENT_PATTERN, content, current);
         }
 
-        // LATEST* entries first, then current, then each archived version
         String dirPrefix = archives + (unprefixed ? "" : component + '-');
         StringBuilder history = new StringBuilder();
-        boolean currentAdded = false;
-        for (String version : versions) {
-            if (!currentAdded && !version.startsWith("LATEST")) {
-                history.append("- **[current](" + current + ")**\n");
-                currentAdded = true;
-            }
-            history.append("- [" + version + "](" + dirPrefix + version + "/)\n");
+        List<String> remaining = new ArrayList<>(versions);
+        if (remaining.remove("LATEST-4.x")) {
+            // 4.x branch first: LATEST-4.x, current-4.x, then 4.* versions
+            List<String> v4 = remaining.stream().filter(v -> v.startsWith("4.")).collect(Collectors.toList());
+            remaining.removeAll(v4);
+            String current4 = current.substring(0, current.length() - 1) + "-4.x/";
+            appendHistory(history, dirPrefix, List.of("LATEST-4.x"), "current-4.x", current4, v4);
         }
-        if (!currentAdded) {
-            history.append("- **[current](" + current + ")**\n");
-        }
+        // then LATEST* entries, current, and each other archived version
+        List<String> latests =
+                remaining.stream().filter(v -> v.startsWith("LATEST")).collect(Collectors.toList());
+        remaining.removeAll(latests);
+        appendHistory(history, dirPrefix, latests, "current", current, remaining);
 
         String content = Files.readString(TEMPLATE)
                 .replace("COMPONENT_NAME", componentName)
@@ -200,6 +201,22 @@ public class UpdateProjectsArchives {
 
         Files.createDirectories(md.getParent());
         Files.writeString(md, content);
+    }
+
+    private static void appendHistory(
+            StringBuilder history,
+            String dirPrefix,
+            List<String> latests,
+            String currentLabel,
+            String current,
+            List<String> versions) {
+        for (String latest : latests) {
+            history.append("- [" + latest + "](" + dirPrefix + latest + "/)\n");
+        }
+        history.append("- **[" + currentLabel + "](" + current + ")**\n");
+        for (String version : versions) {
+            history.append("- [" + version + "](" + dirPrefix + version + "/)\n");
+        }
     }
 
     private static String extract(Pattern pattern, String content, String defaultValue) {

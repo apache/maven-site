@@ -19,12 +19,13 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Install Plugin Documentation History
 
-- [LATEST](/plugins-archives/maven-install-plugin-LATEST/)
 - [LATEST-4.x](/plugins-archives/maven-install-plugin-LATEST-4.x/)
-- **[current](/plugins/maven-install-plugin/)**
+- **[current-4.x](/plugins/maven-install-plugin-4.x/)**
 - [4.0.0-beta-3](/plugins-archives/maven-install-plugin-4.0.0-beta-3/)
 - [4.0.0-beta-2](/plugins-archives/maven-install-plugin-4.0.0-beta-2/)
 - [4.0.0-beta-1](/plugins-archives/maven-install-plugin-4.0.0-beta-1/)
+- [LATEST](/plugins-archives/maven-install-plugin-LATEST/)
+- **[current](/plugins/maven-install-plugin/)**
 - [3.2.0](/plugins-archives/maven-install-plugin-3.2.0/)
 - [3.1.4](/plugins-archives/maven-install-plugin-3.1.4/)
 - [3.1.3](/plugins-archives/maven-install-plugin-3.1.3/)
