@@ -73,7 +73,11 @@ public class Update {
         String component = description.substring(description.indexOf("`") + 1, description.lastIndexOf("`"));
 
         int column = 2;
-        String versionCol = cols[2];
+        if (cols[column].contains("history-icon")) {
+            // skip documentation history column
+            column++;
+        }
+        String versionCol = cols[column];
         String version = versionCol.trim();
         if ("".equals(version)) {
             return line;
