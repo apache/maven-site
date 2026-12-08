@@ -19,7 +19,7 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-Maven 2 plugins kept working with Maven 3, although [Maven Resolver](/resolver/) resolves dependencies differently from Maven 2: resolution is now much more precise, and some Maven 2 behaviors no longer exist. This page lists the most common misconceptions.
+This page lists the most common misconceptions.
 
 ## Misconception Number 1: How Resolver Works
 
