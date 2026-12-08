@@ -19,8 +19,12 @@ under the License.
 
 # <img src="/images/history-icon.svg" alt="History" width="50"/> Maven Wrapper Plugin Documentation History
 
-- [LATEST](/plugins-archives/maven-wrapper-plugin-LATEST/)
-- **[current](/plugins/maven-wrapper-plugin/)**
-- [3.0.2](/plugins-archives/maven-wrapper-plugin-3.0.2/)
+- [LATEST](/tools-archives/wrapper-LATEST/maven-wrapper-plugin/)
+- **[current](/tools/wrapper/maven-wrapper-plugin/)**
+- [3.3.4](/tools-archives/wrapper-3.3.4/maven-wrapper-plugin/)
+- [3.3.3](/tools-archives/wrapper-3.3.3/maven-wrapper-plugin/)
+- [3.3.2](/tools-archives/wrapper-3.3.2/maven-wrapper-plugin/)
+- [3.2.0](/tools-archives/wrapper-3.2.0/maven-wrapper-plugin/)
+- [3.1.1](/tools-archives/wrapper-3.1.1/maven-wrapper-plugin/)
 
 see also direct [archives directory](/plugins-archives/)

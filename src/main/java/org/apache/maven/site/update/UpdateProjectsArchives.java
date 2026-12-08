@@ -72,10 +72,14 @@ public class UpdateProjectsArchives {
         "scm/maven-scm-plugin",
         "surefire/maven-failsafe-plugin",
         "surefire/maven-surefire-plugin",
-        "surefire/maven-surefire-report-plugin"
+        "surefire/maven-surefire-report-plugin",
+        "tools/wrapper/maven-wrapper-plugin"
     };
 
-    /** multi-module directory to its versions, like surefire -> [LATEST, 3.5.4, ...] */
+    /**
+     * multi-module directory to its versions, like surefire -> [LATEST, 3.5.4, ...]
+     * or tools/wrapper -> [LATEST, 3.3.4, ...] for a multi-module component archived in a group
+     */
     private static final Map<String, List<String>> MULTI_MODULE_VERSIONS = new HashMap<>();
 
     /** plugin from MULTI_MODULE to its own versions in plugins-archives, before it moved to a multi-module */
@@ -92,15 +96,19 @@ public class UpdateProjectsArchives {
 
         System.out.println("- multi-module plugins");
         for (String multiModule : MULTI_MODULE) {
-            String dir = multiModule.substring(0, multiModule.indexOf('/'));
+            String dir = multiModule.substring(0, multiModule.lastIndexOf('/'));
             String plugin = multiModule.substring(dir.length() + 1);
 
             // versions from plugins-archives, linked by default
             List<String> versions = new ArrayList<>(PLUGINS_VERSIONS.getOrDefault(plugin, List.of()));
             // versions from multi-module archives, with explicit link to the plugin module
             Map<String, String> links = new HashMap<>();
+            // dir is either "component" or "group/component", archived in /group-archives/component-version/
+            int slash = dir.indexOf('/');
+            String group = slash < 0 ? dir : dir.substring(0, slash);
+            String component = dir.substring(dir.lastIndexOf('/') + 1);
             for (String version : MULTI_MODULE_VERSIONS.getOrDefault(dir, List.of())) {
-                links.put(version, "/" + dir + "-archives/" + dir + '-' + version + '/' + plugin + '/');
+                links.put(version, "/" + group + "-archives/" + component + '-' + version + '/' + plugin + '/');
                 if (!versions.contains(version)) {
                     versions.add(version);
                 }
@@ -165,8 +173,9 @@ public class UpdateProjectsArchives {
         archives.values().forEach(UpdateProjectsArchives::sortVersions);
         for (Map.Entry<String, List<String>> entry : archives.entrySet()) {
             String c = entry.getKey();
-            if (isMultiModuleDir(component) && component.equals(c)) {
-                MULTI_MODULE_VERSIONS.put(component, entry.getValue());
+            String dir = component.equals(c) ? component : component + '/' + c;
+            if (isMultiModuleDir(dir)) {
+                MULTI_MODULE_VERSIONS.put(dir, entry.getValue());
             }
             if ("plugins".equals(component) && isMultiModulePlugin(c)) {
                 // saved later, once multi-module versions are known
