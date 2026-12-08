@@ -25,7 +25,7 @@ See [Maven website introduction](./index.html) for instructions on the whole web
 
 # Overview
 
-Since December 2012, the overall website uses svnpubsub mechanism:
+Since December 2012, the overall website uses svnpubsub mechanism, generalized later to [pypubsub](https://infra.apache.org/pypubsub.html) that [tracks 2 svn root](https://infra-reports.apache.org/#sitesource) (type `maven` to see last commit), and [`svnwcsub` subscriber](https://github.com/apache/infrastructure-staged/blob/main/svnwcsub.conf) on TLP hosts to update the working copy:
 
 ![Components reference documentation mechanisms overview](component-reference-documentation.png)
 
