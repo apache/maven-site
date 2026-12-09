@@ -58,9 +58,9 @@ You can add elements to this classloader by the means outlined in [Core Extensio
 
 ## Core Extensions
 
-Core Extensions enable additional components to be loaded into Maven Core as part of a build session.
+Core Extensions enables Maven Core to load additional components as part of a build session.
 
-Each core extension is loaded in a separate classloader. There is no mechanism to share classes among core extensions.
+A separate class loader loads each core extension. There is no mechanism to share classes among core extensions.
 
 A core extension can use a `META-INF/maven/extension.xml` descriptor to declare packages and artifacts exported by the extension. If the descriptor is not present, no packages or artifacts are exported, but the extension can still contribute components to Maven Core extension points.
 
@@ -77,9 +77,8 @@ Core extensions are configured in the `.mvn/extensions.xml` configuration file a
   <extension>...</extension>
   ...
 </extensions>
-```
 
-Core extensions are loaded as part of Maven runtime startup and disposed of as part of Maven runtime shutdown.
+Maven loads core extensions during Maven runtime startup and disposes them during Maven runtime shutdown.
 
 ## Maven Extensions Classloader
 
