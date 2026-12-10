@@ -39,7 +39,7 @@ Maven 3.10.3 requires Java 8 or above to run, same as the Maven 3.9.x lineage.
 
 ## Notable Changes in Maven 3.10.3
 
-Maven 3.10.3 is a bugfix release for 3.10.3. It fixes regressions reported after 3.10.2, backports fixes from Maven 4, and makes startup lighter.
+Maven 3.10.3 is a bugfix release for 3.10. It fixes regressions reported after 3.10.2, backports fixes from Maven 4, and makes startup lighter.
 
 ### New Features and Improvements
 
