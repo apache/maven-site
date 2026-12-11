@@ -61,7 +61,7 @@ select component category, then type artifact id and version to generate svn com
   cp HEAD ${category}-archives/${artifactId}-LATEST${vSuffix} ${category}/${artifactId}${vSuffix}</pre>
 
 When using windows, replace the `\` with `^` to ensure correct multiline command execution.
-
+<p>We currently facing some publication issues from svn to live web server requiring "whitespace commit" to re-trigger failed updates: don't hesitate to contribute to <a href="https://issues.apache.org/jira/browse/INFRA-28782">INFRA-28782</a> analysis,and hopefully future solution.</p>
 </td></tr>
 
 <tr><td colspan="2"><iframe id="index-page" title="Component index page" src="" width="100%" height="300px"></iframe></td>
