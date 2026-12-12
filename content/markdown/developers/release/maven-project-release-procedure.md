@@ -70,8 +70,13 @@ When the release is done without `ATR`, you should **disable** **Release Drafter
 ## Check the GitHub milestone
 
 - ensure that the milestone version matches the version you are releasing
-- the current milestone will be closed, and a new one for the next version will be created automatically when you perform the release
+- the current milestone will be closed, and a new one for the next version will be created automatically when you perform the release -
+  do not create or close milestones by hand unless needed
 - Note: For projects which maintain multiple versions, add the branch name (`branch: branch-name`) to the milestone description - all automatically created milestones will have this branch name in the description
+- each branch should have only one open milestone - with more, pull requests can't be assigned to a milestone
+  and the milestones are not changed when you perform the release
+- when the milestones are not changed at release, a warning is shown on the **Release Drafter** workflow run page -
+  check its summary
 
 ## Make sure that site compilation works
 
