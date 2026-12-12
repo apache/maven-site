@@ -44,7 +44,7 @@ You can reuse the tests that you have created for one project in another. For ex
 
 The attached test JAR can be installed and deployed like any other Maven artifact.
 
-To use the attached test JAR, specify a dependency on the main artifact with a specified type of `test-jar` and the `classifier`.
+To use the attached test JAR, specify a dependency on the main artifact with a specified type of `test-jar`.
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -54,7 +54,6 @@ To use the attached test JAR, specify a dependency on the main artifact with a s
       <groupId>com.myco.app</groupId>
       <artifactId>foo-core</artifactId>
       <version>1.0-SNAPSHOT</version>
-      <classifier>tests</classifier>
       <type>test-jar</type>
       <scope>test</scope>
     </dependency>
