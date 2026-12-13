@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/surefire-archives/surefire-LATEST/maven-surefire-plugin/)
 - **[current](/surefire/maven-surefire-plugin/)**
+- [3.7.0](/surefire-archives/surefire-3.7.0/maven-surefire-plugin/)
 - [3.6.0](/surefire-archives/surefire-3.6.0/maven-surefire-plugin/)
 - [3.6.0-M1](/surefire-archives/surefire-3.6.0-M1/maven-surefire-plugin/)
 - [3.5.6](/surefire-archives/surefire-3.5.6/maven-surefire-plugin/)

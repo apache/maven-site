@@ -24,6 +24,7 @@ under the License.
 - [LATEST-1.x](/resolver-archives/resolver-LATEST-1.x/)
 - [LATEST-2.x](/resolver-archives/resolver-LATEST-2.x/)
 - **[current](/resolver/)**
+- [2.0.27](/resolver-archives/resolver-2.0.27/)
 - [2.0.26](/resolver-archives/resolver-2.0.26/)
 - [2.0.25](/resolver-archives/resolver-2.0.25/)
 - [2.0.24](/resolver-archives/resolver-2.0.24/)

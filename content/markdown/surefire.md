@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/surefire-archives/surefire-LATEST/)
 - **[current](/surefire/)**
+- [3.7.0](/surefire-archives/surefire-3.7.0/)
 - [3.6.0](/surefire-archives/surefire-3.6.0/)
 - [3.6.0-M1](/surefire-archives/surefire-3.6.0-M1/)
 - [3.5.6](/surefire-archives/surefire-3.5.6/)
