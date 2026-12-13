@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/surefire-archives/surefire-LATEST/maven-failsafe-plugin/)
 - **[current](/surefire/maven-failsafe-plugin/)**
+- [3.7.0](/surefire-archives/surefire-3.7.0/maven-failsafe-plugin/)
 - [3.6.0](/surefire-archives/surefire-3.6.0/maven-failsafe-plugin/)
 - [3.6.0-M1](/surefire-archives/surefire-3.6.0-M1/maven-failsafe-plugin/)
 - [3.5.6](/surefire-archives/surefire-3.5.6/maven-failsafe-plugin/)

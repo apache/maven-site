@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/shared-archives/maven-reporting-exec-LATEST/)
 - **[current](/shared/maven-reporting-exec/)**
+- [2.1.0](/shared-archives/maven-reporting-exec-2.1.0/)
 - [2.0.1](/shared-archives/maven-reporting-exec-2.0.1/)
 - [2.0.0](/shared-archives/maven-reporting-exec-2.0.0/)
 - [1.6.0](/shared-archives/maven-reporting-exec-1.6.0/)
