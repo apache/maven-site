@@ -1692,7 +1692,8 @@ configured in the pom.xml `repositories` element.
 
 * `<checksumPolicy>`:
   When Maven deploys files to the repository, it also deploys corresponding checksum files. Your options
-  are to `ignore`, `fail`, or `warn` on missing or incorrect checksums. The default value is `warn`.
+  are to `ignore`, `fail`, or `warn` on missing or incorrect checksums. The default value is `fail` in Maven 4
+  and `warn` in Maven 3.
 
 * `<id>`:
   The repository id is mandatory and connects the repository with the servers from `settings.xml`. Its default value is `default`.
