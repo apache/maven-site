@@ -17,7 +17,7 @@ https://github.com/apache/{{PROJECT_KEY}}/issues?q=milestone%3A{{VERSION}}
 Staging repo:
 
 Staging site:
-https://maven.apache.org/archives/{{PROJECT_KEY}}-LATEST
+https://maven.apache.org/archives/{{PROJECT_KEY}}-LATEST-{{CYCLE}}.x
 
 Guide to testing staged releases:
 https://maven.apache.org/guides/development/guide-testing-releases.html

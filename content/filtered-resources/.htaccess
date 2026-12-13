@@ -145,10 +145,22 @@ Redirect Permanent /maven-ci-friendly.html /guides/mini/guide-maven-ci-friendly.
 Redirect Permanent /guides/mini/guide-multiple-modules-4.html /guides/mini/guide-multiple-subprojects-4.html
 Redirect Permanent /mvnd.html /tools/mvnd.html
 
-# used in ATR vote templates - https://maven.apache.org/archives/{{PROJECT_KEY}}-LATEST
+# used in ATR vote templates:
+# - start_vote_template.txt          - https://maven.apache.org/archives/{{PROJECT_KEY}}-LATEST-{{CYCLE}}.x
+# - start_vote_template_no_cycle.txt - https://maven.apache.org/archives/{{PROJECT_KEY}}-LATEST
 # we simply templates by redirecting to the latest version of the component in the archives
+# {{CYCLE}} is the major version, as set by cycle_match in .asf.yaml
 
 # first matching rule wins - specific rules must precede generic ones
+
+# release lines staged in their own <name>-LATEST-<major>.x directory
+RedirectMatch ^/archives/maven-(clean|compiler|deploy|install|jar|source)-plugin-LATEST-4\.x(.*)$ /plugins-archives/maven-$1-plugin-LATEST-4.x$2
+RedirectMatch ^/archives/maven-archiver-LATEST-4\.x(.*)$ /shared-archives/maven-archiver-LATEST-4.x$1
+RedirectMatch ^/archives/maven-plugin-tools-LATEST-4\.x(.*)$ /plugin-tools-archives/plugin-tools-LATEST-4.x$1
+RedirectMatch ^/archives/maven-resolver-LATEST-1\.x(.*)$ /resolver-archives/resolver-LATEST-1.x$1
+# any other release line is staged in <name>-LATEST
+RedirectMatch ^/archives/([^/]+)-LATEST-\d*\.x(.*)$ /archives/$1-LATEST$2
+
 RedirectMatch ^/archives/maven-apache-resources-LATEST(.*)$ /apache-resource-bundles-archives/apache-resource-bundles-LATEST$1
 RedirectMatch ^/archives/maven-enforcer-LATEST(.*)$ /enforcer-archives/enforcer-LATEST$1
 RedirectMatch ^/archives/maven-surefire-LATEST(.*)$ /surefire-archives/surefire-LATEST$1
