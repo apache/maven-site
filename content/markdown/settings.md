@@ -558,6 +558,7 @@ artifact.
 - **checksumPolicy**: When Maven deploys files to the repository, it
   also deploys corresponding checksum files. Your options are to
   `ignore`, `fail`, or `warn` on missing or incorrect checksums.
+  The default is `fail` in Maven 4 and `warn` in Maven 3.
 - **layout**: In the above description of repositories, it was
   mentioned that they all follow a common layout. This is mostly
   correct. Maven 2 has a default layout for its repositories; however,
