@@ -72,10 +72,10 @@ public class Update {
                         .trim();
         String component = description.substring(description.indexOf("`") + 1, description.lastIndexOf("`"));
 
-        int column = 2;
-        if (cols[column].contains("history-icon")) {
-            // skip documentation history column
-            column++;
+        int column = 3;
+        if (column >= cols.length) {
+            // not a release table row: no version column
+            return line;
         }
         String versionCol = cols[column];
         String version = versionCol.trim();
