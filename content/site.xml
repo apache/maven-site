@@ -153,6 +153,7 @@ under the License.
         <item name="What's new in Maven 4?" href="/whatsnewinmaven4.html"/>
         <item name="Starting with Maven 4" href="/guides/mini/guide-migration-to-mvn4.html"/>
         <item name="Maven Mixins" href="/guides/mini/guide-mixins.html"/>
+        <item name="Compact Dependency Declarations" href="/guides/mini/guide-dependency-id-attribute.html"/>
       </item>
         <!--
         <item name="Build Cookbook" href="/users/cookbook/index.html"/>
