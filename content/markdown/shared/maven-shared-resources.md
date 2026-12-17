@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/shared-archives/maven-shared-resources-LATEST/)
 - **[current](/shared/maven-shared-resources/)**
+- [7](/shared-archives/maven-shared-resources-7/)
 - [6](/shared-archives/maven-shared-resources-6/)
 - [5](/shared-archives/maven-shared-resources-5/)
 - [4](/shared-archives/maven-shared-resources-4/)
