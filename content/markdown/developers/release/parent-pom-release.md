@@ -63,7 +63,7 @@ https://github.com/apache/maven-apache-parent/compare/apache-<VERSION-OF-PREVIOU
 or for Maven Projects Parent POM:
 https://github.com/apache/maven-parent/compare/maven-parent-<VERSION-OF-PREVIOUS-RELEASE>...maven-parent-<VERSION-OF-CURRENT-RELEASE>
 
-Staging repo:
+Staging repositories:
 ...
 ```
 

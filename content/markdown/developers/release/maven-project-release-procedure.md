@@ -133,7 +133,7 @@ https://github.com/apache/<repository-name>/issues?q=is%3Aclosed%20milestone%3A<
 Changes since the last release:
 https://github.com/apache/<repository-name>/compare/<last-tag>...<current-tag>
 
-Staging repo:
+Staging repositories:
 https://repository.apache.org/content/repositories/maven-[YOUR REPOSITORY ID]/
 https://repository.apache.org/content/repositories/maven-[YOUR REPOSITORY ID]/[PATH-TO]-source-release.zip
 
