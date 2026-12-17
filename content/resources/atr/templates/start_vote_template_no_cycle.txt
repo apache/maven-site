@@ -15,6 +15,7 @@ We solved issues:
 https://github.com/apache/{{PROJECT_KEY}}/issues?q=milestone%3A{{VERSION}}
 
 Staging repo:
+{{STAGING_REPOSITORIES}}
 
 Staging site:
 https://maven.apache.org/archives/{{PROJECT_KEY}}-LATEST

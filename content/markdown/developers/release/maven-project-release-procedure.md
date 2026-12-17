@@ -104,9 +104,13 @@ Prepare local environment for `ATR Maven Plugin` usage, see [ATR Maven Plugin](h
 1. Look for candidate project at [ATR](https://releases.apache.org/committees/maven)
 2. Start a new release by providing the version
 3. Upload the 'source-release' with `mvn release:perform -Ppush-to-atr` ([`push-to-atr` profile](/pom/asf/#the-push-to-atr-profile))
-4. Start the vote and wait for the result
-5. After the vote is successful, `ATR` will promote the 'source-release' to the Apache distribution area and remove superseded releases
-6. Finish the release by sending the announcement in `ATR`
+4. Record the closed Nexus staging repository in `ATR`
+   ([Record from a staging repository](https://releases.apache.org/docs/third-party-distributions#maven-central-before-the-vote)),
+   it is put into the vote email by the `{{STAGING_REPOSITORIES}}` variable
+   (`ATR` displays a warning when no staging repository is recorded)
+5. Start the vote and wait for the result
+6. After the vote is successful, `ATR` will promote the 'source-release' to the Apache distribution area and remove superseded releases
+7. Finish the release by sending the announcement in `ATR`
 
 With `ATR`, you can skip only `Vote`, `Copy the source release to the Apache Distribution Area` and `Announce` steps, as `ATR` will take care of them, 
 rest of the steps are still required to be done by the release manager.
