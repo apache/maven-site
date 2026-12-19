@@ -14,7 +14,8 @@ The release artifacts are signed with one or more OpenPGP keys from:
 We solved issues:
 https://github.com/apache/{{PROJECT_KEY}}/issues?q=milestone%3A{{VERSION}}
 
-Staging repo:
+Staging repositories:
+{{STAGING_REPOSITORIES}}
 
 Guide to testing staged releases:
 https://maven.apache.org/guides/development/guide-testing-releases.html
