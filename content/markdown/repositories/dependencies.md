@@ -205,7 +205,7 @@ maybe surprisingly, a dependency on this very same artifact can be described in 
 </dependency>
 ```
 
-and a completely equivalent dependency is:
+and a dependency that resolves to the same artifact is:
 
 ```xml
 <dependency>
@@ -220,6 +220,13 @@ The obvious difference is the presence of `classifier` in the first case,
 and the absence of it in the second. However, in the second case, the `type` "test-jar"
 implies a classifier of "tests". In both cases, the extension is "jar".
 The first uses the default value for this property, while the second infers it from the type.
+
+**Warning**: Both dependencies resolve to the same artifact, but they are not interchangeable when
+using `dependencyManagement`. Maven matches a dependency with its managed counterpart by `groupId`,
+`artifactId`, `type`, and `classifier` as they are declared in the POM, without considering the
+classifier implied by the type. If `dependencyManagement` uses one way and the dependency uses the
+other, the managed entry is not applied. If the dependency relies on it for the version, the build
+fails because `dependencies.dependency.version` is missing. Use the same way in both places.
 
 The first way is more explicit and therefore preferred. In this case the type "test-jar"
 serves as an alias for ordinary JARs with the "tests" classifier. If the
