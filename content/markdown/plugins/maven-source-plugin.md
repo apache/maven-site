@@ -24,6 +24,7 @@ under the License.
 - [4.0.0-beta-1](/plugins-archives/maven-source-plugin-4.0.0-beta-1/)
 - [LATEST](/plugins-archives/maven-source-plugin-LATEST/)
 - **[current](/plugins/maven-source-plugin/)**
+- [3.5.0](/plugins-archives/maven-source-plugin-3.5.0/)
 - [3.4.0](/plugins-archives/maven-source-plugin-3.4.0/)
 - [3.3.1](/plugins-archives/maven-source-plugin-3.3.1/)
 - [3.2.1](/plugins-archives/maven-source-plugin-3.2.1/)
