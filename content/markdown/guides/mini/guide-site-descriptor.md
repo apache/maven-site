@@ -239,6 +239,38 @@ To configure breadcrumbs, add a `<breadcrumbs>` element to the `<body>` element 
 
 **Note** that in a multi-module build, if the parent contains a breadcrumb and the inheriting site descriptor doesn&apos;t, a breadcrumb with the current site descriptor&apos;s name will be added automatically, unless the inheriting site descriptor sets `combine.breadcrumbs="override"` on `<body>` (site descriptor 2.2.0 and later). See the notes on [building a multi-module site](https://maven.apache.org/guides/mini/guide-multimodule-site.html) for more details.
 
+### Breadcrumbs from the menu
+
+Since Maven Site Plugin 3.23.0, the breadcrumbs of a page can also follow the menu that links to it. Switch this on with the plugin's `deriveBreadcrumbsFromMenu` parameter, or with `-Dmaven.site.deriveBreadcrumbsFromMenu=true` on the command line:
+
+```xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-site-plugin</artifactId>
+  <configuration>
+    <deriveBreadcrumbsFromMenu>true</deriveBreadcrumbsFromMenu>
+  </configuration>
+</plugin>
+```
+
+With this menu, the page `guides/usage.html` gets the breadcrumbs `Documentation / Guides`, followed by the page title:
+
+```xml
+<menu name="Documentation">
+  <item name="Guides" href="guides/index.html">
+    <item name="Usage Guide" href="guides/usage.html"/>
+  </item>
+</menu>
+```
+
+The menu trail follows these rules:
+
+* It comes after the breadcrumbs that the site descriptor declares or inherits, and a link that is already declared is not repeated.
+* The page's own menu item is left out, because the skin prints the page title after the breadcrumbs.
+* A menu item matches a page when its `href`, relative to the site root, equals the page's output path. Only the first menu that contains the page is used.
+* Links to other sites and links with `../`, `#` or `?` never match, so menus inherited from a parent project add nothing.
+* A page that no menu links to keeps only the declared breadcrumbs.
+
 ## Custom footer
 
 You can replace the auto-generated footer content by specifying a custom `<footer>` element:
