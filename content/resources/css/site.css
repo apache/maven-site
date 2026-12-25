@@ -64,7 +64,7 @@ body ul {
 }
 
 /* ---- Home page (index.md.vm) ----
-   Plain CSS grid so the layout does not depend on the skin's Bootstrap version. */
+   Plain CSS flexbox so the layout does not depend on the skin's Bootstrap version. */
 
 .mh-hero {
   margin: 0.5em 0 1.5em;
@@ -138,12 +138,14 @@ h2.mh-group {
 }
 
 .mh-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14em, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1em;
 }
 
 .mh-card {
+  flex: 1 1 14em; /* grow to fill the full width of the row */
+  box-sizing: border-box;
   border: 1px solid #e5e5e5;
   border-radius: 6px;
   padding: 0.9em 1em;
