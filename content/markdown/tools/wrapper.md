@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/tools-archives/wrapper-LATEST/)
 - **[current](/tools/wrapper/)**
+- [3.4.0](/tools-archives/wrapper-3.4.0/)
 - [3.3.4](/tools-archives/wrapper-3.3.4/)
 - [3.3.3](/tools-archives/wrapper-3.3.3/)
 - [3.3.2](/tools-archives/wrapper-3.3.2/)

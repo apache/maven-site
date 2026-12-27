@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/enforcer-archives/enforcer-LATEST/maven-enforcer-plugin/)
 - **[current](/enforcer/maven-enforcer-plugin/)**
+- [3.8.0](/enforcer-archives/enforcer-3.8.0/maven-enforcer-plugin/)
 - [3.7.0](/enforcer-archives/enforcer-3.7.0/maven-enforcer-plugin/)
 - [3.6.3](/enforcer-archives/enforcer-3.6.3/maven-enforcer-plugin/)
 - [3.6.2](/enforcer-archives/enforcer-3.6.2/maven-enforcer-plugin/)

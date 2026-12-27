@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/enforcer-archives/enforcer-LATEST/)
 - **[current](/enforcer/)**
+- [3.8.0](/enforcer-archives/enforcer-3.8.0/)
 - [3.7.0](/enforcer-archives/enforcer-3.7.0/)
 - [3.6.3](/enforcer-archives/enforcer-3.6.3/)
 - [3.6.2](/enforcer-archives/enforcer-3.6.2/)

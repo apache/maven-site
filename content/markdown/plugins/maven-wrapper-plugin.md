@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/tools-archives/wrapper-LATEST/maven-wrapper-plugin/)
 - **[current](/tools/wrapper/maven-wrapper-plugin/)**
+- [3.4.0](/tools-archives/wrapper-3.4.0/maven-wrapper-plugin/)
 - [3.3.4](/tools-archives/wrapper-3.3.4/maven-wrapper-plugin/)
 - [3.3.3](/tools-archives/wrapper-3.3.3/maven-wrapper-plugin/)
 - [3.3.2](/tools-archives/wrapper-3.3.2/maven-wrapper-plugin/)
