@@ -21,11 +21,16 @@ under the License.
 
 ## Prerequisites
 
-You must understand how to install software on your computer. If you do not know how to do this, please ask someone at your office, school, etc. The Maven mailing lists are not the best place to ask for this advice.
+You need a Java Development Kit (JDK) installed. Either set the `JAVA_HOME` 
+environment variable to the path of your JDK installation or have the `java` executable
+on your `PATH`.
+
+The current stable version requires JDK 8+, but any recent version will work just fine. 
+
+If you are using Windows, you should look at [Windows Prerequisites](./windows-prerequisites.html) to ensure that you are prepared to use Maven on Windows.
+
 
 ## Installation
-
-_Maven is a Java tool, so you must have [Java](https://www.oracle.com/technetwork/java/javase/downloads/index.html) installed in order to proceed._
 
 First, [download Maven](../../download.html) and follow the [installation instructions](../../install.html). After that, type the following in a terminal or in a command prompt:
 
@@ -44,8 +49,6 @@ OS name: "linux", version: "7.0.0-1013-oracle", arch: "aarch64", family: "unix"
 ```
 
 Depending upon your network setup, you may require extra configuration. Check out the [Guide to Configuring Maven](../mini/guide-configuring-maven.html) if necessary.
-
-**If you are using Windows, you should look at** [Windows Prerequisites](./windows-prerequisites.html) **to ensure that you are prepared to use Maven on Windows.**
 
 ## Creating a Project
 
