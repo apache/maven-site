@@ -51,3 +51,5 @@ Additional Resources
 [cla]: https://www.apache.org/licenses/#clas
 [build]: https://ci-maven.apache.org/job/Maven/job/maven-box/job/maven-site/job/master/
 [check-errors]: https://ci-maven.apache.org/job/Maven/job/maven-box/job/maven-dist-tool/job/master/lastCompletedBuild/site/dist-tool-check-errors.html
+
+See [AGENTS.md](AGENTS.md) for project-specific regression checks.
