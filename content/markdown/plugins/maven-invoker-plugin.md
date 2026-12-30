@@ -21,6 +21,7 @@ under the License.
 
 - [LATEST](/plugins-archives/maven-invoker-plugin-LATEST/)
 - **[current](/plugins/maven-invoker-plugin/)**
+- [3.11.0](/plugins-archives/maven-invoker-plugin-3.11.0/)
 - [3.10.1](/plugins-archives/maven-invoker-plugin-3.10.1/)
 - [3.10.0](/plugins-archives/maven-invoker-plugin-3.10.0/)
 - [3.9.1](/plugins-archives/maven-invoker-plugin-3.9.1/)
