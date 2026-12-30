@@ -1,19 +1,37 @@
-# Basic project example
+<!--
+Adapted from Support & Care's Basic project example (Apache License 2.0).
+https://github.com/support-and-care/doc-for-maven/blob/ca7922ff570e6bb968c5f389e02cccaf433adf70/docs-site/docs/app-developer/getting-started/first-build.md
+Sandra Parsick created the outline (f13496a). Noah Tayebwa wrote the tutorial
+(cb989da). michielmulders updated the prerequisites (a4df777).
+Changes for Maven Site: Markdown formatting, links, JDK prerequisite,
+project directory and version consistency.
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-<!-- markdownlint-disable MD046 -->
-<!-- Content tabs (===) indent body text; markdownlint misreports that as indented code blocks. -->
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# Basic project example
 
 ## About this guide
 
 This guide walks through a small Java project to learn how a Maven project is organized and how its `pom.xml` is built up step by step.
-It focuses on the [standard directory layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html), a minimal `pom.xml`, running a build, declaring dependencies, configuring a plugin, and writing a test.
+It focuses on the [standard directory layout](../introduction/introduction-to-the-standard-directory-layout.html), a minimal `pom.xml`, running a build, declaring dependencies, configuring a plugin, and writing a test.
 
 ### Prerequisites
 
 Before starting this tutorial, you should have:
 
-- a basic understanding of what Maven is — see [What is Maven (for)?](../key-concepts/what-maven-is.md)
-- Maven installed and available on your `PATH` — see [Installing Apache Maven](../../about/installation.md)
+- a basic understanding of what Maven is — see [What is Maven (for)?](../../what-is-maven.html)
+- JDK 17 or later
+- Maven installed and available on your `PATH` — see [Installing Apache Maven](../../install.html)
 
 This guide does not assume you read other pages in order.
 If you landed here directly, read those two pages first.
@@ -57,27 +75,33 @@ Run the command for your platform.
 It creates every folder above and an empty `pom.xml`.
 You'll fill in `pom.xml` in the next step, Java files come later.
 
-=== "macOS / Linux"
+**macOS / Linux (Bash or Zsh)**
 
-    ```sh
-    mkdir -p hello-maven/src/{main,test}/{java/com/example,resources} \
-      && touch hello-maven/pom.xml
-    ```
+```sh
+mkdir -p hello-maven/src/{main,test}/{java/com/example,resources} \
+  && touch hello-maven/pom.xml
+```
 
-=== "Windows (PowerShell)"
+**Windows (PowerShell)**
 
-    ```powershell
-    $root = "hello-maven"
-    "src/main/java/com/example",
-    "src/main/resources",
-    "src/test/java/com/example",
-    "src/test/resources" |
-      ForEach-Object { New-Item -ItemType Directory -Path "$root/$_" -Force | Out-Null }
-    New-Item -ItemType File -Path "$root/pom.xml" -Force | Out-Null
-    ```
+```powershell
+$root = "hello-maven"
+"src/main/java/com/example",
+"src/main/resources",
+"src/test/java/com/example",
+"src/test/resources" |
+  ForEach-Object { New-Item -ItemType Directory -Path "$root/$_" -Force | Out-Null }
+New-Item -ItemType File -Path "$root/pom.xml" -Force | Out-Null
+```
 
 Verify the result with `tree hello-maven` (or `ls -R hello-maven` on macOS/Linux, `dir /s hello-maven` on Windows).
 It should match the layout shown above.
+
+Change to the project directory:
+
+```shell
+cd hello-maven
+```
 
 ## 2. Add project coordinates in `pom.xml`
 
@@ -117,6 +141,8 @@ Add a `properties` section to control how the compiler and resources behave, wit
 - `maven.compiler.release` — Java language level used when compiling (here Java 17).
 The compiler plugin maps this to the `--release` flag so source and bytecode target stay aligned.
 - `project.build.sourceEncoding` — character encoding for source and resource files (UTF-8 avoids platform-specific default issues).
+
+<a id="step4"></a>
 
 ## 4. Add application code
 
@@ -164,6 +190,8 @@ To remove that output (for example before sharing the project folder or to force
 mvn clean
 ```
 
+<a id="step6"></a>
+
 ## 6. Add a compile-scoped dependency
 
 Dependencies declare libraries Maven downloads and places on the classpath.
@@ -177,12 +205,14 @@ The example below uses Apache Commons Lang, it is not used in `App.java` here, b
     <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-lang3</artifactId>
-      <version>3.17.0</version>
+      <version>3.20.0</version>
     </dependency>
   </dependencies>
 ```
 
 When Maven runs goals such as `compile` or `package`, it resolves declared dependencies from configured repositories (by default [Maven Central](https://search.maven.org/)) and caches them locally.
+
+<a id="step7"></a>
 
 ## 7. Add a test-scoped dependency
 
@@ -202,9 +232,11 @@ Add JUnit Jupiter inside the same `dependencies` block (alongside the compile de
 
 A dependency with `test` scope is not on the classpath when packaging the main JAR for production use.
 
+<a id="step8"></a>
+
 ## 8. Add a plugin for running tests
 
-Plugins attach behavior to Maven's [build lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html).
+Plugins attach behavior to Maven's [build lifecycle](../introduction/introduction-to-the-lifecycle.html).
 The Surefire plugin runs unit tests during the `test` phase.
 
 Add a `build` section to `pom.xml`:
@@ -259,18 +291,18 @@ mvn test
 ```
 
 Maven compiles main and test sources, then Surefire runs the tests in `AppTest`.
-The `test` phase also runs earlier [lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html) phases (including `compile`), which is why invoking `mvn test` compiles sources even though you did not call `mvn compile` explicitly.
+The `test` phase also runs earlier [lifecycle](../introduction/introduction-to-the-lifecycle.html) phases (including `compile`), which is why invoking `mvn test` compiles sources even though you did not call `mvn compile` explicitly.
 If the build finishes with `BUILD SUCCESS`, the project layout, `pom.xml`, dependency scopes, and plugin configuration are working together.
 
 If the build fails instead, check the following before re-running:
 
-- **BUILD FAILURE with a compilation error** — usually a typo in `App.java` or `AppTest.java`, or a package/folder mismatch (see [step 4](#4-add-application-code)).
-- **No tests found / tests not discovered** — confirm the Surefire plugin from [step 8](#8-add-a-plugin-for-running-tests) is present in `pom.xml`; JUnit 6 tests are not discovered without it.
-- **Dependency resolution errors** — check your network connection and that the `groupId`, `artifactId`, and version in [step 6](#6-add-a-compile-scoped-dependency) and [step 7](#7-add-a-test-scoped-dependency) are typed correctly.
+- **BUILD FAILURE with a compilation error** — usually a typo in `App.java` or `AppTest.java`, or a package/folder mismatch (see [step 4](#step4)).
+- **No tests found / tests not discovered** — confirm the Surefire plugin from [step 8](#step8) is present in `pom.xml`; check that Maven uses a compatible version of Surefire.
+- **Dependency resolution errors** — check your network connection and that the `groupId`, `artifactId`, and version in [step 6](#step6) and [step 7](#step7) are typed correctly.
 
 Compare your `pom.xml` against the complete file below to spot differences.
 
-### ✅ Verify your `pom.xml` file
+### Verify your `pom.xml` file
 
 After all steps, `pom.xml` should look like this (use it to verify your file).
 
