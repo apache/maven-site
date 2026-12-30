@@ -414,6 +414,13 @@ These variables are all referenced by the prefix "`project.`". You may also see 
 
 #### Special Variables
 
+In Maven 4, `${session.topDirectory}` identifies the top project of the
+current invocation. `${session.rootDirectory}` and `${project.rootDirectory}`
+identify the declared root when one is available. The project base directory
+remains specific to each POM. See [directory properties](../../whatsnewinmaven4.html#declaring-the-root-directory-and-directory-properties)
+for root detection and examples.
+
+
 |                         |                                                                                               |
 |:------------------------|:----------------------------------------------------------------------------------------------|
 | `project.basedir`       | The directory that the current project resides in.                                            |
