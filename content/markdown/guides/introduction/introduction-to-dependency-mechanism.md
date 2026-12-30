@@ -393,6 +393,14 @@ When maven is run on project B, version 1.0 of artifacts a, b, c, and d will be 
 - b is defined in B's parent's dependency management section and since dependency management takes precedence over dependency mediation for transitive dependencies, version 1.0 will be selected should it be referenced in a or c's POM. b will also have compile scope.
 - Finally, since d is specified in B's dependency management section, should d be a dependency (or transitive dependency) of a or c, version 1.0 will be chosen - again because dependency management takes precedence over dependency mediation and also because the current POM's declaration takes precedence over its parent's declaration.
 
+In Maven 3, dependency management in the project being built (including
+its inherited and imported management) controls the versions selected for
+transitive project dependencies. Management declared by an intermediate
+dependency does not override the version in the downstream project's graph.
+For example, if A depends on B, B depends on C, and C declares D at version
+1, B's management of D at version 2 does not by itself make A select version 2.
+A can manage D explicitly to select version 2.
+
 **NOTE:** The dependency management won't affect the (transitive) dependencies of any _plugins_ used in the same effective POM but only the (transitive) project dependencies.
 
 The reference information about the dependency management tags is available from the [project descriptor reference](../../ref/current/maven-model/maven.html#class_DependencyManagement).
