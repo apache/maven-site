@@ -1,10 +1,11 @@
+---
+author:
+  - Sandra Parsick
+  - Noah Tayebwa
+  - michielmulders
+---
+
 <!--
-Adapted from Support & Care's Basic project example (Apache License 2.0).
-https://github.com/support-and-care/doc-for-maven/blob/ca7922ff570e6bb968c5f389e02cccaf433adf70/docs-site/docs/app-developer/getting-started/first-build.md
-Sandra Parsick created the outline (f13496a). Noah Tayebwa wrote the tutorial
-(cb989da). michielmulders updated the prerequisites (a4df777).
-Changes for Maven Site: Markdown formatting, links, JDK prerequisite,
-project directory and version consistency.
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
