@@ -755,6 +755,14 @@ They come in five different styles:
 1. Java System Properties: All properties accessible via `java.lang.System.getProperties()` are available as POM properties, such as `${java.home}`.
 1. `x`: Set within a `<properties /`> element in the POM. The value of `<properties><someVar>value</someVar></properties`> may be used as `${someVar}`.
 
+A command-line user property supplied with `-D` or `--define` takes precedence
+over a POM property of the same name when Maven interpolates expressions.
+For example, given `<revisionLabel>local</revisionLabel>` in `<properties>`,
+running `mvn -DrevisionLabel=ci verify` makes `${revisionLabel}` resolve to
+`ci` in the build. This also applies when the POM property is inherited from
+a parent or supplied by an active POM profile. The command-line value does
+not edit the property in the POM file.
+
 ## Build Settings
 
 Beyond the basics of the POM given above, there are two more elements that must be understood before
