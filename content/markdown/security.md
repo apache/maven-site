@@ -31,6 +31,23 @@ the code, dependencies and repositories that are used in your build.
 If you want to use Maven to build untrusted code, it is up to you to
 provide the required isolation.
 
+Trusting a repository means trusting the code it serves to run in your
+build. It does not mean that a file Maven only reads, unpacks or copies
+may make Maven do something else: a dependency's POM, repository
+metadata or an archive that causes Maven to run code, write outside the
+destination directory or send a credential elsewhere is a vulnerability,
+and so is a failure to verify TLS.
+
+The full model, with a short test for whether a finding is a
+vulnerability, is in
+[THREAT_MODEL.md](https://github.com/apache/maven/blob/master/THREAT_MODEL.md).
+
+## Supported Versions
+
+Security fixes are made for the latest release of Maven 3.10.x and
+3.9.x, and for the current Maven 4 release candidate. See the
+[release history](./docs/history.html) for the support policy.
+
 ## Security Vulnerabilities
 
 Please note that binary patches are not produced for individual
