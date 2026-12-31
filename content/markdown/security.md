@@ -41,6 +41,52 @@ has been fixed.
 For more information about reporting vulnerabilities, see the [Apache
 Security Team](https://www.apache.org/security/) page.
 
+The complete list of CVEs published for Apache Maven is at
+<https://security.apache.org/projects/maven>. The entries below add
+detail for some of them.
+
+### CVE-2024-47197 Maven Archetype Plugin 3.3.0
+
+Severity: Low
+
+Vendor: The Apache Software Foundation
+
+Versions Affected:
+
+- Maven Archetype Plugin 3.2.1 to before 3.3.0
+
+Description: Archetype integration testing creates a file called
+`./target/classes/archetype-it/archetype-settings.xml`. This file contains all
+the content from the user's `~/.m2/settings.xml` file, which often contains
+information they do not want to publish, including credentials. When the user
+runs `mvn verify` again (without a `mvn clean`), this file becomes part of the
+final artifact. If a developer were to publish this into Maven Central or any
+other remote repository, their credentials would be published without them
+knowing.
+
+[CVE-2024-47197](https://www.cve.org/CVERecord?id=CVE-2024-47197)
+
+Users are recommended to upgrade to Maven Archetype Plugin 3.3.0.
+
+Credit: This issue was identified by Niels Basjes
+
+### CVE-2022-29599 Apache Maven Shared Utils 3.3.3
+
+Vendor: The Apache Software Foundation
+
+Versions Affected:
+
+- Apache Maven Shared Utils before 3.3.3
+
+Description: The `Commandline` class can emit double-quoted strings without
+proper escaping, allowing shell injection attacks.
+
+[CVE-2022-29599](https://www.cve.org/CVERecord?id=CVE-2022-29599),
+[MSHARED-297](https://issues.apache.org/jira/browse/MSHARED-297)
+
+Users of this library are recommended to upgrade to Apache Maven Shared Utils
+3.3.3.
+
 ### CVE-2021-26291 Apache Maven 3.8.1
 
 Severity: Medium
@@ -58,7 +104,7 @@ Because uploaded POMs to Maven Central are immutable, a change for Maven was req
 To solve this, we extended the mirror configuration with `<blocked>` parameter,
 and we added a new `external:http:*` mirror selector (like existing `external:*`), meaning "any external URL using HTTP".\
 The decision was made to block such external HTTP repositories by default: this is done by providing a mirror in the `conf/settings.xml` blocking insecure HTTP external URLs.
-Note: this is a vulnerability in case you're connectioning directly to remote repositories instead of using an artifact repository manager.
+Note: this is a vulnerability in case you're connecting directly to remote repositories instead of using an artifact repository manager.
 
 ### Maven Dependency, EAR, Javadoc, WAR and Plugin Plugins
 
