@@ -1,11 +1,27 @@
-# Write your first Maven 3 plugin in Java
+---
+author:
+  - Noah Tayebwa
+---
 
-<!-- markdownlint-disable MD046 -->
-<!-- Content tabs (===) and admonitions indent body text; markdownlint misreports that as indented code blocks. -->
+<!--
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# Write your first Maven 3 plugin in Java
 
 ## What you'll learn
 
-In this tutorial you'll build a Maven 3 plugin in Java with a single goal that prints a greeting.
+In this tutorial you'll build a Maven 3 plugin in Java with a goal that prints a greeting.
 By the end you'll have installed the plugin in your local repository and run it from the command line.
 
 You will:
@@ -19,9 +35,9 @@ You will:
 
 Before starting this tutorial, you should have:
 
-- Maven 3.9 or newer installed and available on your `PATH` ([Installing Apache Maven](../../about/installation.md))
+- Maven 3.9.x or 3.10.x installed and available on your `PATH` ([Installing Apache Maven](../../install.html))
 - A JDK that can compile Java 17 sources (JDK 17 or newer)
-- Completed a basic Maven build at least once ([Your first Maven build in 5 minutes](../../app-developer/getting-started/first-build.md))
+- Completed a basic Maven build at least once ([Maven in 5 Minutes](../getting-started/maven-in-five-minutes.html))
 
 You don't need to know anything about Maven plugins yet, that's what we're here to learn.
 
@@ -30,39 +46,39 @@ You don't need to know anything about Maven plugins yet, that's what we're here 
 Maven plugins use the same standard directory layout as other Java projects.
 Create a folder for the plugin, the Java package path, and an empty `pom.xml`:
 
-=== "macOS / Linux"
+**macOS / Linux**
 
-    ```sh
-    mkdir -p hello-maven-plugin/src/main/java/sample/plugin \
-      && touch hello-maven-plugin/pom.xml
-    ```
+```sh
+mkdir -p hello-maven-plugin/src/main/java/sample/plugin \
+  && touch hello-maven-plugin/pom.xml
+```
 
-=== "Windows (PowerShell)"
+**Windows (PowerShell)**
 
-    ```powershell
-    $root = "hello-maven-plugin"
-    New-Item -ItemType Directory -Path "$root/src/main/java/sample/plugin" -Force | Out-Null
-    New-Item -ItemType File -Path "$root/pom.xml" -Force | Out-Null
-    ```
+```powershell
+$root = "hello-maven-plugin"
+New-Item -ItemType Directory -Path "$root/src/main/java/sample/plugin" -Force | Out-Null
+New-Item -ItemType File -Path "$root/pom.xml" -Force | Out-Null
+```
 
 **Verify:** list the project tree for your platform.
 It should match the layout below.
 
-=== "macOS / Linux"
+**macOS / Linux**
 
-    ```sh
-    ls -R hello-maven-plugin
-    ```
+```sh
+ls -R hello-maven-plugin
+```
 
-    Or `tree hello-maven-plugin` if you have it.
+Or `tree hello-maven-plugin` if you have it.
 
-=== "Windows (PowerShell)"
+**Windows (PowerShell)**
 
-    ```powershell
-    Get-ChildItem -Recurse hello-maven-plugin
-    ```
+```powershell
+Get-ChildItem -Recurse hello-maven-plugin
+```
 
-    Or `tree /F hello-maven-plugin` in Command Prompt.
+Or `tree /F hello-maven-plugin` in Command Prompt.
 
 ```text
 hello-maven-plugin/
@@ -98,8 +114,8 @@ Open `hello-maven-plugin/pom.xml` and give Maven the coordinates, packaging, and
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.version>3.9.9</maven.version>
-    <maven.plugin.tools.version>3.15.2</maven.plugin.tools.version>
+    <maven.version>3.9.16</maven.version>
+    <maven.plugin.tools.version>3.16.0</maven.plugin.tools.version>
   </properties>
 
   <dependencies>
@@ -145,16 +161,23 @@ Here's what the important parts do:
 - `<prerequisites><maven>` declares the minimum Maven version this plugin requires.
 - `maven-plugin-api` provides `AbstractMojo` and related Maven 3 APIs.
 - `maven-plugin-annotations` provides `@Mojo` and `@Parameter`.
-- `provided` scope keeps those APIs off the plugin JAR because Maven supplies them at runtime.
+- `provided` scope makes these dependencies available at compile time. Maven supplies the plugin API at runtime.
 - Pinning `maven-plugin-plugin` in `pluginManagement` sets which Plugin Tools version that lifecycle uses for descriptor generation.
 - The `helpmojo` execution generates a `help` goal for your plugin during the build.
 
-!!! warning "Plugin naming and the Maven trademark"
-    Name community plugins `hello-maven-plugin` (the `${prefix}-maven-plugin` convention).
-    Avoid `maven-${prefix}-plugin`.
-    That naming pattern is reserved for official Apache Maven plugins with groupId `org.apache.maven.plugins`.
+**Plugin naming and the Maven trademark**
 
-**Verify:** from `hello-maven-plugin/`, run:
+Name community plugins `hello-maven-plugin` (the `${prefix}-maven-plugin` convention).
+Avoid `maven-${prefix}-plugin`.
+That naming pattern is reserved for official Apache Maven plugins with groupId `org.apache.maven.plugins`.
+
+Run the remaining commands from the plugin directory:
+
+```sh
+cd hello-maven-plugin
+```
+
+**Verify:**
 
 ```sh
 mvn validate
@@ -166,7 +189,7 @@ You should see `BUILD SUCCESS`.
 
 ## Step 3: Write your first Mojo
 
-A *[Mojo](../key-concepts/plugin-architecture.md)* is the Java implementation of a Maven goal.
+A *[Mojo](../../developers/mojo-api-specification.html)* is the Java implementation of a Maven goal.
 A plugin can package one or more Mojos.
 Create `src/main/java/sample/plugin/GreetingMojo.java`:
 
@@ -218,14 +241,12 @@ mvn install
 A successful run ends with `BUILD SUCCESS` and installs `sample.plugin:hello-maven-plugin:1.0-SNAPSHOT`:
 
 ```text
-[INFO] --- maven-install-plugin:...:install (default-install) @ hello-maven-plugin ---
-[INFO] Installing .../hello-maven-plugin-1.0-SNAPSHOT.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
 ```
 
-**Verify:** confirm the descriptor in the build output and the install in your local repository:
+**Verify:** confirm the descriptor in the build output and the install in your local repository (assuming the default repository location):
 
 ```sh
 ls target/classes/META-INF/maven/plugin.xml
@@ -250,7 +271,7 @@ mvn sample.plugin:hello-maven-plugin:1.0-SNAPSHOT:sayhi
 A successful run prints the greeting and ends in `BUILD SUCCESS`:
 
 ```text
-[INFO] --- hello:1.0-SNAPSHOT:sayhi (default-cli) @ ... ---
+[INFO] --- hello:1.0-SNAPSHOT:sayhi (default-cli) @ hello-maven-plugin ---
 [INFO] Hello, world.
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
@@ -324,8 +345,8 @@ If a project declares the plugin under `<build><plugins>` or `<build><pluginMana
 Outside that, Maven does not search arbitrary plugin groupIds for prefix resolution unless they are listed in `pluginGroups`.
 Add `sample.plugin` to `~/.m2/settings.xml` so the `hello` prefix can resolve without declaring the plugin in every project.
 
-Add this block to your existing settings file.
-Do not replace the whole file:
+If the file already exists, add only the `<pluginGroups>` element inside `<settings>`.
+If you already have a `<pluginGroups>` element, add only the new `<pluginGroup>` entry.
 
 ```xml
 <settings>
@@ -376,7 +397,6 @@ Add a `<plugins>` block inside the existing `<build>` section, next to `<pluginM
 
 You can put the same `<configuration>` under `<pluginManagement>` instead when you want shared defaults without adding the plugin to `<plugins>` yet.
 The configuration element name (`greeting`) matches the Mojo field name by default.
-You can change that XML name with `@Parameter(name = "...")` on the field.
 
 **Verify:** from a project that has this configuration, run without `-D`:
 
@@ -421,8 +441,8 @@ The optional `pluginGroups` settings from Step 7 and the optional `<plugins>` co
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.version>3.9.9</maven.version>
-    <maven.plugin.tools.version>3.15.2</maven.plugin.tools.version>
+    <maven.version>3.9.16</maven.version>
+    <maven.plugin.tools.version>3.16.0</maven.plugin.tools.version>
   </properties>
 
   <dependencies>
@@ -497,26 +517,8 @@ You created a Maven 3 plugin project, implemented a Mojo with `@Mojo` and `@Para
 
 ## Next steps
 
-<div class="grid cards" markdown>
-
-- :material-flask-outline: **[Test a development version of a plugin](../tutorials/test-development-plugin.md)**
-
-    Run automated tests against the plugin before you release it.
-
-- :material-file-document-outline: **[Document a plugin to the standard](../how-to/document-plugin.md)**
-
-    Generate user-facing docs from the annotations you just added.
-
-- :material-magnify: **[Handle plugin prefix resolution](../how-to/plugin-prefix-resolution.md)**
-
-    Control how short names like `hello:sayhi` map to artifacts.
-
-- :material-puzzle-outline: **[Plugin architecture & the Mojo model](../key-concepts/plugin-architecture.md)**
-
-    Deepen the mental model behind goals, descriptors, and classloading.
-
-- :material-book-open-outline: **[Mojo API reference](../reference/mojo-api-reference.md)**
-
-    Look up annotations and APIs as you add more goals.
-
-</div>
+- [Testing Development Versions of Plugins](../development/guide-testing-development-plugins.html)
+- [The Plugin Documentation Standard](../development/guide-plugin-documentation.html)
+- [Plugin Prefix Resolution](../introduction/introduction-to-plugin-prefix-mapping.html)
+- [Plugin Development](../introduction/introduction-to-plugins.html)
+- [Mojo API](../../developers/mojo-api-specification.html)
