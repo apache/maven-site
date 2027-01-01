@@ -35,6 +35,7 @@ When fixing the issue by providing Pull Request, reference the issue in the comm
 A GitHub Issue and Pull Request should have a [label](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels) with the type, like `bug`, `enhancement` and so on.
 Pull Request without labels will be not categorized in Release Notes.
 
+
 Closed GitHub Issue and Pull Request should have [Milestone](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/creating-and-editing-milestones-for-issues-and-pull-requests) in which was resolved.
 
 Pull Request title is used to generate Release Notes - should be similar or the same as merged commit.
@@ -44,13 +45,15 @@ We should always provide changes by Pull Request. Direct commits will be not vis
 ## Release Notes
 
 Only Pull Requests with status **Merged** will be visible in Release Notes.
+Pull Requests with label **Skip-changelog** are excluded from Release Notes.
+Direct commits to the repository will not be picked up either.
 
 We use GitHub [Release Notes](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
 
-We use the [Release Drafter Action](https://github.com/marketplace/actions/release-drafter)
-to prepare Release Notes.
+We use the [Release Drafter Action](https://github.com/marketplace/actions/release-drafter) to prepare Release Notes.
 
 Default label configurations are in the [maven-gh-actions-shared](https://github.com/apache/maven-gh-actions-shared/blob/main/.github/release-drafter.yml) project.
+
 
 ## How To Use Issue and Pull Request Details?
 
