@@ -56,3 +56,16 @@ maven-stage-plugin=../components/plugins/maven-stage-plugin
 maven-toolchains-plugin=../components/plugins/maven-toolchains-plugin
 maven-verifier-plugin=../components/plugins/maven-verifier-plugin
 maven-war-plugin=../components/plugins/maven-war-plugin
+
+# plugins moved to multi-module projects: the directory must exist, otherwise content negotiation
+# selects the maven-xxx-plugin.html history page and the redirect from .htaccess is not applied
+maven-archetype-plugin=../components/archetype/maven-archetype-plugin
+maven-enforcer-plugin=../components/enforcer/maven-enforcer-plugin
+maven-failsafe-plugin=../components/surefire/maven-failsafe-plugin
+maven-jxr-plugin=../components/jxr/maven-jxr-plugin
+maven-plugin-plugin=../components/plugin-tools/maven-plugin-plugin
+maven-release-plugin=../components/maven-release/maven-release-plugin
+maven-scm-plugin=../components/scm/maven-scm-plugin
+maven-surefire-plugin=../components/surefire/maven-surefire-plugin
+maven-surefire-report-plugin=../components/surefire/maven-surefire-report-plugin
+maven-wrapper-plugin=../components/tools/wrapper/maven-wrapper-plugin
