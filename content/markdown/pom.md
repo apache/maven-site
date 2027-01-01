@@ -389,6 +389,16 @@ Individual tokens are compared according to the following rules:
 
 * `alpha` \< `a1` \< `beta` \< `b1` \< `milestone` \< `m1` \< `rc` = `cr` \< `snapshot` \< ` ` = `final` = `ga` = `release` \< `sp`
 
+Maven Resolver's generic version scheme also recognizes a final `min` or
+`max` segment as a bound for versions sharing the preceding prefix.
+For example, `1.2.min` and `1.2.max` bound the `1.2` version line.
+These are special comparison tokens in the resolver, and should not be used
+as published release versions. Prefer fixed dependency versions. A version range
+can select a new release and change the behavior of a build even when its POM
+has not changed.
+See the [Resolver version scheme](https://maven.apache.org/resolver/maven-resolver-util/apidocs/org/eclipse/aether/util/version/GenericVersionScheme.html)
+for the range syntax and comparison rules.
+
 Following semver rules is encouraged, and some qualifiers are discouraged:
 
 * Prefer `alpha`, `beta`, and `milestone` qualifiers over `ea` and `preview`.
