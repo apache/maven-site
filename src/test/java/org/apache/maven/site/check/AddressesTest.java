@@ -66,6 +66,27 @@ class AddressesTest {
     }
 
     @Test
+    void quotedArgumentsOfARedirectAreReadAsHttpdReadsThem() throws IOException {
+        assertEquals(1, broken("Redirect Permanent \"/about.html\" \"/missing.html\"", "/about.html"));
+    }
+
+    @Test
+    void percentEncodedRedirectPathIsDecodedAsHttpdDecodesIt() throws IOException {
+        assertEquals(0, broken("Redirect Permanent /old.html /%61bout.html", "/old.html"));
+    }
+
+    @Test
+    void indexPageOfADirectoryIsFollowedThroughItsRedirects() throws IOException {
+        Files.createDirectory(site.resolve("new"));
+        Files.writeString(site.resolve("new/index.html"), "<html><body><main></main></body></html>");
+        assertEquals(
+                1,
+                broken(
+                        "Redirect Permanent /old.html /new/\nRedirect Permanent /new/index.html /missing.html",
+                        "/old.html"));
+    }
+
+    @Test
     void emptyRedirectAnchorLandsAtTheTopAndDropsTheAnchorsOfTheLink() throws IOException {
         assertEquals(0, broken("Redirect Permanent /old.html /about.html#", "/old.html", "Dropped"));
     }

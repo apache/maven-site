@@ -18,9 +18,9 @@
  */
 package org.apache.maven.site.check;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.Reader;
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -77,6 +77,10 @@ public class Addresses {
     private static final Pattern ABSOLUTE =
             Pattern.compile("^(https?)://([^/:]+)(?::(\\d+))?(/.*)?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern GROUP = Pattern.compile("\\$(\\d)");
+    /** An argument of a configuration line: quoted in " or ', in which \ escapes the quote, or bare. */
+    private static final Pattern ARGUMENT =
+            Pattern.compile("\"((?:[^\"\\\\]|\\\\.)*)\"|'((?:[^'\\\\]|\\\\.)*)'|(\\S+)");
+
     private static final int MAX_HOPS = 10;
     private static final List<String> HEADER = List.of(
             "# Every address maven.apache.org has published from this repository: a file, and the ids on",
@@ -186,9 +190,9 @@ public class Addresses {
     private static List<Rule> parse(Path file, String label) throws IOException {
         List<Rule> list = new ArrayList<>();
         for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-            String[] words = line.trim().split("\\s+");
-            String directive = words[0].toLowerCase();
-            if (words.length < 2
+            List<String> words = arguments(line);
+            String directive = words.isEmpty() ? "" : words.get(0).toLowerCase();
+            if (words.size() < 2
                     || !(directive.equals("redirect")
                             || directive.equals("redirectmatch")
                             || directive.equals("redirectpermanent")
@@ -199,8 +203,8 @@ public class Addresses {
             Rule rule = new Rule();
             rule.source = label + ": " + line.trim();
             if ((directive.equals("redirect") || directive.equals("redirectmatch"))
-                    && words[next].matches("(?i)permanent|temp|seeother|gone|\\d{3}")) {
-                String status = words[next];
+                    && words.get(next).matches("(?i)permanent|temp|seeother|gone|\\d{3}")) {
+                String status = words.get(next);
                 if (status.equalsIgnoreCase("gone")) {
                     rule.status = 410;
                 } else if (status.matches("\\d{3}") && !status.startsWith("3")) {
@@ -209,21 +213,37 @@ public class Addresses {
                 }
                 next++;
             }
-            if (next >= words.length) {
+            if (next >= words.size()) {
                 continue;
             }
             if (directive.equals("redirectmatch")) {
-                rule.regex = Pattern.compile(words[next]);
+                rule.regex = Pattern.compile(words.get(next));
             } else {
-                rule.prefix = words[next];
+                rule.prefix = words.get(next);
             }
-            rule.target = next + 1 < words.length ? words[next + 1] : null;
+            rule.target = next + 1 < words.size() ? words.get(next + 1) : null;
             if (rule.target == null && rule.status == 0) {
                 continue;
             }
             list.add(rule);
         }
         return list;
+    }
+
+    /** The arguments of a configuration line, as httpd reads them. */
+    static List<String> arguments(String line) {
+        List<String> arguments = new ArrayList<>();
+        Matcher argument = ARGUMENT.matcher(line);
+        while (argument.find()) {
+            if (argument.group(1) != null) {
+                arguments.add(argument.group(1).replace("\\\"", "\""));
+            } else if (argument.group(2) != null) {
+                arguments.add(argument.group(2).replace("\\'", "'"));
+            } else {
+                arguments.add(argument.group(3));
+            }
+        }
+        return arguments;
     }
 
     /** The rules that apply to path: those of its own directory first, then of each parent. */
@@ -244,6 +264,7 @@ public class Addresses {
 
     Outcome follow(String path) {
         Outcome outcome = new Outcome();
+        boolean indexPage = false;
         while (true) {
             path = normalize(path);
             String next = null;
@@ -257,8 +278,16 @@ public class Addresses {
                 }
             }
             if (next == null) {
-                break;
+                // the server serves a directory by its index page, through the redirects of that page
+                String dir = path.endsWith("/") ? path : Files.isDirectory(file(path)) ? path + "/" : null;
+                if (dir == null) {
+                    break;
+                }
+                path = dir + "index.html";
+                indexPage = true;
+                continue;
             }
+            indexPage = false;
             if (outcome.hops.size() > MAX_HOPS) {
                 outcome.problem = "redirects in a loop";
                 return outcome;
@@ -292,16 +321,12 @@ public class Addresses {
                 }
                 next = absolute.group(4) == null ? "/" : absolute.group(4);
             }
-            path = next;
+            // the server decodes the path it is asked for, but leaves an encoded / alone (AllowEncodedSlashes)
+            path = decode(next.replaceAll("(?i)%2F", "%252F"));
         }
-        path = normalize(path);
-        String dir = path.endsWith("/") ? path : Files.isDirectory(file(path)) ? path + "/" : null;
-        if (dir != null) {
-            path = dir + "index.html";
-            if (!Files.exists(file(path)) && Files.isDirectory(file(dir))) {
-                // the server lists a directory without an index page; a listing has no anchors
-                path = dir;
-            }
+        if (indexPage && !Files.exists(file(path))) {
+            // the server lists a directory without an index page; a listing has no anchors
+            path = path.substring(0, path.length() - "index.html".length());
         }
         outcome.path = path;
         if (!Files.exists(file(path))) {
@@ -369,15 +394,24 @@ public class Addresses {
      * page, and an anchor that matches no id as it is, is tried again percent-decoded.
      */
     static boolean hasAnchor(Set<String> ids, String anchor) {
-        if (anchor.isEmpty() || ids.contains(anchor)) {
-            return true;
+        return anchor.isEmpty() || ids.contains(anchor) || ids.contains(decode(anchor));
+    }
+
+    /** The text percent-decoded as UTF-8: + stays +, and a malformed escape stays as it is. */
+    static String decode(String text) {
+        byte[] source = text.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream decoded = new ByteArrayOutputStream();
+        for (int index = 0; index < source.length; index++) {
+            int high = index + 2 < source.length ? Character.digit(source[index + 1], 16) : -1;
+            int low = high >= 0 ? Character.digit(source[index + 2], 16) : -1;
+            if (source[index] == '%' && low >= 0) {
+                decoded.write(high * 16 + low);
+                index += 2;
+            } else {
+                decoded.write(source[index]);
+            }
         }
-        try {
-            // URLDecoder would turn + into a space, which percent-decoding does not
-            return ids.contains(URLDecoder.decode(anchor.replace("+", "%2B"), StandardCharsets.UTF_8));
-        } catch (IllegalArgumentException malformed) {
-            return false;
-        }
+        return decoded.toString(StandardCharsets.UTF_8);
     }
 
     /** The ids under root that a link could point at: an id, or the name of an a element. */
