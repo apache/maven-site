@@ -67,6 +67,7 @@ Plugin Developer Centre
 
 - [Plugin Development](./introduction/introduction-to-plugins.html)
 - [Plugin Prefix Resolution](./introduction/introduction-to-plugin-prefix-mapping.html)
+- [Write your first Maven 3 plugin in Java](./plugin/first-java-plugin.html)
 - [Developing Java Plugins](./plugin/guide-java-plugin-development.html)
 - [The Plugin Documentation Standard](./development/guide-plugin-documentation.html)
 - [Testing Development Versions of Plugins](./development/guide-testing-development-plugins.html)
