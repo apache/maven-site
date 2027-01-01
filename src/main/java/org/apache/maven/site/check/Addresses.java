@@ -93,21 +93,21 @@ public class Addresses {
         /** The address this rule sends path to, or null when it does not match. */
         String apply(String path) {
             if (regex != null) {
-                Matcher m = regex.matcher(path);
-                if (!m.find()) {
+                Matcher match = regex.matcher(path);
+                if (!match.find()) {
                     return null;
                 }
                 if (gone) {
                     return "";
                 }
-                Matcher g = GROUP.matcher(target);
+                Matcher reference = GROUP.matcher(target);
                 StringBuilder sb = new StringBuilder();
-                while (g.find()) {
-                    int n = Integer.parseInt(g.group(1));
-                    String value = n <= m.groupCount() && m.group(n) != null ? m.group(n) : "";
-                    g.appendReplacement(sb, Matcher.quoteReplacement(value));
+                while (reference.find()) {
+                    int group = Integer.parseInt(reference.group(1));
+                    String value = group <= match.groupCount() && match.group(group) != null ? match.group(group) : "";
+                    reference.appendReplacement(sb, Matcher.quoteReplacement(value));
                 }
-                g.appendTail(sb);
+                reference.appendTail(sb);
                 return sb.toString();
             }
             boolean matches = path.equals(prefix)
@@ -146,19 +146,19 @@ public class Addresses {
         try (Stream<Path> walk = Files.walk(site)) {
             files = walk.filter(Files::isRegularFile).sorted().collect(Collectors.toList());
         }
-        for (Path f : files) {
-            String name = f.getFileName().toString();
-            String dir = "/" + site.relativize(f.getParent()).toString().replace('\\', '/');
+        for (Path file : files) {
+            String name = file.getFileName().toString();
+            String dir = "/" + site.relativize(file.getParent()).toString().replace('\\', '/');
             dir = dir.endsWith("/") ? dir : dir + "/";
             if (name.equals(".htaccess")) {
                 // the source of the file, for the editor: the root one is filtered, the others are not
-                rules.put(dir, parse(f, dir.equals("/") ? HTACCESS : "content/resources" + dir + name));
+                rules.put(dir, parse(file, dir.equals("/") ? HTACCESS : "content/resources" + dir + name));
                 continue;
             }
             if (name.equals("components.links")) {
                 // the symlinks the build makes in place of these paths, read by Ant as properties
                 Properties links = new Properties();
-                try (Reader in = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
+                try (Reader in = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                     links.load(in);
                 }
                 for (String link : links.stringPropertyNames()) {
@@ -168,7 +168,7 @@ public class Addresses {
             String path = dir + name;
             Set<String> ids = new TreeSet<>();
             if (name.endsWith(".html")) {
-                Document doc = Jsoup.parse(f.toFile(), "UTF-8");
+                Document doc = Jsoup.parse(file.toFile(), "UTF-8");
                 Element content = doc.selectFirst("main#bodyColumn, main#content, main");
                 ids = ids(content != null ? content : doc.body());
                 allIds.put(path, ids(doc));
@@ -181,36 +181,36 @@ public class Addresses {
     private static List<Rule> parse(Path file, String label) throws IOException {
         List<Rule> list = new ArrayList<>();
         for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-            String[] w = line.trim().split("\\s+");
-            String directive = w[0].toLowerCase();
-            if (w.length < 2
+            String[] words = line.trim().split("\\s+");
+            String directive = words[0].toLowerCase();
+            if (words.length < 2
                     || !(directive.equals("redirect")
                             || directive.equals("redirectmatch")
                             || directive.equals("redirectpermanent")
                             || directive.equals("redirecttemp"))) {
                 continue;
             }
-            int i = 1;
-            Rule r = new Rule();
-            r.source = label + ": " + line.trim();
+            int next = 1;
+            Rule rule = new Rule();
+            rule.source = label + ": " + line.trim();
             if ((directive.equals("redirect") || directive.equals("redirectmatch"))
-                    && w[i].matches("(?i)permanent|temp|seeother|gone|\\d{3}")) {
-                r.gone = w[i].equalsIgnoreCase("gone") || w[i].equals("410");
-                i++;
+                    && words[next].matches("(?i)permanent|temp|seeother|gone|\\d{3}")) {
+                rule.gone = words[next].equalsIgnoreCase("gone") || words[next].equals("410");
+                next++;
             }
-            if (i >= w.length) {
+            if (next >= words.length) {
                 continue;
             }
             if (directive.equals("redirectmatch")) {
-                r.regex = Pattern.compile(w[i]);
+                rule.regex = Pattern.compile(words[next]);
             } else {
-                r.prefix = w[i];
+                rule.prefix = words[next];
             }
-            r.target = i + 1 < w.length ? w[i + 1] : null;
-            if (r.target == null && !r.gone) {
+            rule.target = next + 1 < words.length ? words[next + 1] : null;
+            if (rule.target == null && !rule.gone) {
                 continue;
             }
-            list.add(r);
+            list.add(rule);
         }
         return list;
     }
@@ -232,46 +232,46 @@ public class Addresses {
     }
 
     Outcome follow(String path) {
-        Outcome o = new Outcome();
+        Outcome outcome = new Outcome();
         while (true) {
             path = normalize(path);
             String next = null;
-            for (Rule r : rulesFor(path)) {
-                next = r.apply(path);
+            for (Rule rule : rulesFor(path)) {
+                next = rule.apply(path);
                 if (next != null) {
-                    o.hops.add(r.source);
+                    outcome.hops.add(rule.source);
                     break;
                 }
             }
             if (next == null) {
                 break;
             }
-            if (o.hops.size() > MAX_HOPS) {
-                o.problem = "redirects in a loop";
-                return o;
+            if (outcome.hops.size() > MAX_HOPS) {
+                outcome.problem = "redirects in a loop";
+                return outcome;
             }
             if (next.isEmpty()) {
-                o.gone = true;
-                return o;
+                outcome.gone = true;
+                return outcome;
             }
             // the browser keeps the anchor of the link, unless the redirect gives one of its own
             int hash = next.indexOf('#');
             if (hash >= 0) {
-                o.anchor = next.substring(hash + 1);
+                outcome.anchor = next.substring(hash + 1);
                 next = next.substring(0, hash);
             }
             int query = next.indexOf('?');
             if (query >= 0) {
                 next = next.substring(0, query);
             }
-            Matcher m = ABSOLUTE.matcher(next);
-            if (m.matches()) {
-                if (!m.group(1).equals(HOST)) {
-                    o.outside = true;
-                    o.path = next;
-                    return o;
+            Matcher absolute = ABSOLUTE.matcher(next);
+            if (absolute.matches()) {
+                if (!absolute.group(1).equals(HOST)) {
+                    outcome.outside = true;
+                    outcome.path = next;
+                    return outcome;
                 }
-                next = m.group(2) == null ? "/" : m.group(2);
+                next = absolute.group(2) == null ? "/" : absolute.group(2);
             }
             path = next;
         }
@@ -284,19 +284,19 @@ public class Addresses {
                 path = dir;
             }
         }
-        o.path = path;
+        outcome.path = path;
         if (!Files.exists(file(path))) {
             if (isOutside(path)) {
-                o.outside = true;
+                outcome.outside = true;
             } else {
-                o.problem = o.hops.isEmpty()
+                outcome.problem = outcome.hops.isEmpty()
                         ? "does not exist, and no redirect leads away from it"
                         : "leads to " + path + ", which does not exist";
             }
-        } else if (o.anchor != null && !idsOf(path).contains(o.anchor)) {
-            o.problem = "leads to " + path + "#" + o.anchor + ", which lacks that anchor";
+        } else if (outcome.anchor != null && !idsOf(path).contains(outcome.anchor)) {
+            outcome.problem = "leads to " + path + "#" + outcome.anchor + ", which lacks that anchor";
         }
-        return o;
+        return outcome;
     }
 
     /**
@@ -306,8 +306,8 @@ public class Addresses {
     static String normalize(String path) {
         List<String> segments = new ArrayList<>();
         String[] parts = path.split("/+", -1);
-        for (int i = 1; i < parts.length; i++) {
-            String part = parts[i];
+        for (int index = 1; index < parts.length; index++) {
+            String part = parts[index];
             if (part.equals("..")) {
                 if (!segments.isEmpty()) {
                     segments.remove(segments.size() - 1);
@@ -316,7 +316,7 @@ public class Addresses {
                 segments.add(part);
             }
             // a path that ends in . or .. names a directory
-            if ((part.equals(".") || part.equals("..")) && i == parts.length - 1) {
+            if ((part.equals(".") || part.equals("..")) && index == parts.length - 1) {
                 segments.add("");
             }
         }
@@ -351,13 +351,13 @@ public class Addresses {
         if (root == null) {
             return ids;
         }
-        for (Element e : root.select("[id], a[name]")) {
-            if (e == root) {
+        for (Element element : root.select("[id], a[name]")) {
+            if (element == root) {
                 continue;
             }
-            ids.add(e.id());
-            if (e.tagName().equals("a")) {
-                ids.add(e.attr("name"));
+            ids.add(element.id());
+            if (element.tagName().equals("a")) {
+                ids.add(element.attr("name"));
             }
         }
         ids.removeIf(id -> id.isEmpty() || id.contains(" "));
@@ -373,10 +373,10 @@ public class Addresses {
             if (line.isBlank() || line.startsWith("#")) {
                 continue;
             }
-            String[] w = line.trim().split("\\s+");
-            Set<String> ids = addresses.computeIfAbsent(w[0], k -> new TreeSet<>());
-            for (int i = 1; i < w.length; i++) {
-                ids.add(w[i]);
+            String[] words = line.trim().split("\\s+");
+            Set<String> ids = addresses.computeIfAbsent(words[0], path -> new TreeSet<>());
+            for (int index = 1; index < words.length; index++) {
+                ids.add(words[index]);
             }
         }
         return addresses;
@@ -407,12 +407,12 @@ public class Addresses {
     int record(Map<String, Set<String>> known, Path list) throws IOException {
         int before = known.size();
         List<String> unreachable = new ArrayList<>();
-        for (Map.Entry<String, Set<String>> p : published.entrySet()) {
-            if (!known.containsKey(p.getKey()) && follow(p.getKey()).problem != null) {
-                unreachable.add(p.getKey());
+        for (Map.Entry<String, Set<String>> page : published.entrySet()) {
+            if (!known.containsKey(page.getKey()) && follow(page.getKey()).problem != null) {
+                unreachable.add(page.getKey());
                 continue;
             }
-            known.computeIfAbsent(p.getKey(), k -> new TreeSet<>()).addAll(p.getValue());
+            known.computeIfAbsent(page.getKey(), path -> new TreeSet<>()).addAll(page.getValue());
         }
         write(list, known);
         System.out.printf("Addresses: %d new, %d listed%n", known.size() - before, known.size());
@@ -431,18 +431,18 @@ public class Addresses {
         String best = null;
         int most = 0;
         boolean tie = false;
-        for (Map.Entry<String, Set<String>> p : published.entrySet()) {
-            if (p.getKey().equals(from) || !follow(p.getKey()).hops.isEmpty()) {
+        for (Map.Entry<String, Set<String>> page : published.entrySet()) {
+            if (page.getKey().equals(from) || !follow(page.getKey()).hops.isEmpty()) {
                 continue;
             }
             int shared = 0;
             for (String id : ids) {
-                if (p.getValue().contains(id)) {
+                if (page.getValue().contains(id)) {
                     shared++;
                 }
             }
             if (shared > most) {
-                best = p.getKey();
+                best = page.getKey();
                 most = shared;
                 tie = false;
             } else if (shared == most && shared > 0) {
@@ -452,8 +452,8 @@ public class Addresses {
         return best != null && !tie && most * 2 >= ids.size() ? best : null;
     }
 
-    private static String count(int n, String one, String more) {
-        return n + " " + (n == 1 ? one : more);
+    private static String count(int number, String one, String more) {
+        return number + " " + (number == 1 ? one : more);
     }
 
     int check(Map<String, Set<String>> addresses) {
@@ -462,54 +462,58 @@ public class Addresses {
         int outside = 0;
         List<String> retired = new ArrayList<>();
         String firstAnchor = null;
-        for (Map.Entry<String, Set<String>> a : addresses.entrySet()) {
-            Outcome o = follow(a.getKey());
-            if (o.problem != null) {
-                String problem = a.getKey() + " " + o.problem
-                        + (o.hops.isEmpty() ? "" : " (" + String.join(" > ", new LinkedHashSet<>(o.hops)) + ")");
-                boolean missingPage = o.path != null && !Files.exists(file(o.path));
-                String to = a.getValue().isEmpty() || !missingPage ? null : movedTo(a.getKey(), a.getValue());
+        for (Map.Entry<String, Set<String>> address : addresses.entrySet()) {
+            Outcome outcome = follow(address.getKey());
+            if (outcome.problem != null) {
+                String problem = address.getKey() + " " + outcome.problem
+                        + (outcome.hops.isEmpty()
+                                ? ""
+                                : " (" + String.join(" > ", new LinkedHashSet<>(outcome.hops)) + ")");
+                boolean missingPage = outcome.path != null && !Files.exists(file(outcome.path));
+                String to = address.getValue().isEmpty() || !missingPage
+                        ? null
+                        : movedTo(address.getKey(), address.getValue());
                 if (to != null) {
-                    Set<String> there = new TreeSet<>(a.getValue());
+                    Set<String> there = new TreeSet<>(address.getValue());
                     there.retainAll(published.get(to));
                     problem += String.format(
                             "%n      it moved to %s, which has %d of its %d anchors",
-                            to, there.size(), a.getValue().size());
-                    String line = "Redirect Permanent " + a.getKey() + " " + to;
-                    if (o.hops.isEmpty()) {
+                            to, there.size(), address.getValue().size());
+                    String line = "Redirect Permanent " + address.getKey() + " " + to;
+                    if (outcome.hops.isEmpty()) {
                         problem += String.format(":%n      %s", line);
                     } else {
                         // the first rule that matches wins: a new line after it would never apply
                         problem += String.format(
                                 "; put this line before the rule that catches it now, %s:%n      %s",
-                                o.hops.get(0), line);
+                                outcome.hops.get(0), line);
                     }
                 }
                 problems.add(problem);
                 continue;
             }
-            if (o.gone) {
-                retired.add(a.getKey());
+            if (outcome.gone) {
+                retired.add(address.getKey());
                 continue;
             }
-            if (!o.hops.isEmpty()) {
+            if (!outcome.hops.isEmpty()) {
                 redirected++;
             }
-            if (o.outside) {
+            if (outcome.outside) {
                 outside++;
                 continue;
             }
             // a redirect with an anchor of its own sends every link to that anchor; follow() checked it.
             // A file that is not a page, or a directory listing, has no anchors.
-            if (!a.getValue().isEmpty() && o.anchor == null) {
-                Set<String> missing = new LinkedHashSet<>(a.getValue());
-                missing.removeAll(idsOf(o.path));
+            if (!address.getValue().isEmpty() && outcome.anchor == null) {
+                Set<String> missing = new LinkedHashSet<>(address.getValue());
+                missing.removeAll(idsOf(outcome.path));
                 if (!missing.isEmpty()) {
                     if (firstAnchor == null) {
                         firstAnchor = missing.iterator().next();
                     }
-                    problems.add(a.getKey() + (o.path.equals(a.getKey()) ? "" : " > " + o.path) + " lacks #"
-                            + String.join(" #", missing));
+                    problems.add(address.getKey() + (outcome.path.equals(address.getKey()) ? "" : " > " + outcome.path)
+                            + " lacks #" + String.join(" #", missing));
                 }
             }
         }
@@ -519,7 +523,7 @@ public class Addresses {
         if (!retired.isEmpty()) {
             System.out.println("Retired on purpose, with Redirect gone: " + String.join(" ", retired));
         }
-        problems.forEach(p -> System.out.println("  " + p));
+        problems.forEach(problem -> System.out.println("  " + problem));
         if (!problems.isEmpty()) {
             System.out.println("To fix a broken address, do one of these:");
             System.out.println("  - redirect it to its new place: Redirect Permanent <old> <new> in " + HTACCESS);
@@ -530,16 +534,17 @@ public class Addresses {
         }
         int newAddresses = 0;
         int newAnchors = 0;
-        for (Map.Entry<String, Set<String>> p : published.entrySet()) {
-            Set<String> known = addresses.get(p.getKey());
+        for (Map.Entry<String, Set<String>> page : published.entrySet()) {
+            Set<String> known = addresses.get(page.getKey());
             if (known == null) {
                 // as record does, leave out a file that a redirect hides and sends nowhere
-                if (follow(p.getKey()).problem == null) {
+                if (follow(page.getKey()).problem == null) {
                     newAddresses++;
                 }
             } else {
-                newAnchors += (int)
-                        p.getValue().stream().filter(id -> !known.contains(id)).count();
+                newAnchors += (int) page.getValue().stream()
+                        .filter(id -> !known.contains(id))
+                        .count();
             }
         }
         if (newAddresses + newAnchors > 0) {
