@@ -580,6 +580,11 @@ To see inheritance in action, just have a look at the [ASF](https://github.com/a
 Detailed inheritance rules are outlined in [Maven Model Builder](https://maven.apache.org/ref/3-LATEST/maven-model-builder/index.html#Inheritance_Assembly).
 All URLs are transformed when being inherited by default.
 The other ones are just inherited as is.
+Repositories are inherited by repository ID. If a child declares a repository
+with the same ID as one in its parent, the child repository replaces the parent
+entry rather than merging individual fields such as the URL and update policy.
+Declare the complete repository in the child when overriding it.
+
 For plugin configuration you can overwrite the inheritance behaviour with the attributes `combine.children` or `combine.self` outlined in the plugin sections.
 
 ##### The Super POM
