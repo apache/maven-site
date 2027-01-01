@@ -21,7 +21,7 @@ under the License.
 
 This is a description of the classloader hierarchy in Maven.
 
-![Maven classloader hierarchy showing ClassWorlds bootstrap, Maven Core, core extensions and the Maven API, and project build extensions and plugins](../../../resources/images/maven-classloading.png)
+![Maven classloader hierarchy showing ClassWorlds bootstrap, Maven Core, core extensions and the Maven API, and project build extensions and plugins](../../maven-classloading.svg)
 
 <!-- MACRO{toc|section=1|fromDepth=2} -->
 
@@ -98,7 +98,7 @@ The Maven API classloader uses an approximation of the JVM Bootstrap classloader
 
 ## Build Extension Classloaders
 
-![Build extension classloader importing from the Maven API classloader](../../../resources/images/buildExtensionClassRealm.PNG)
+![Build extension classloader importing from the Maven API classloader](../../buildExtensionClassRealm.svg)
 
 Maven creates a dedicated classloader for each plugin marked with `<extensions>true</extensions>` and for each [build extension](/ref/current/maven-model/maven.html#class_extension) listed in the `extensions` section of the POM, with the exception of the legacy extensions described under [Project Classloaders](#Project_Classloaders). These classloaders are isolated: a build extension has no access to other build extensions. Each one imports everything from the API classloader. While it creates the classloader, Maven registers all JSR 330 or Plexus components that the underlying JAR declares in the global Plexus container. Maven also wires all component references in the plugin descriptor from the underlying Plexus container. Build extensions have limited effect because Maven loads them late.
 
@@ -116,7 +116,7 @@ Maven guarantees that there is one and only one project classloader for each uni
 
 ## Plugin Classloaders
 
-![Plugin classloader importing from the project classloader](../../../resources/images/pluginClassRealm.png)
+![Plugin classloader importing from the project classloader](../../pluginClassRealm.svg)
 
 Each plugin that is not marked as a build extension has its own classloader, which imports the project classloader.
 
