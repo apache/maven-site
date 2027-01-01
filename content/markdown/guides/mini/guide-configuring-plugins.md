@@ -189,6 +189,24 @@ The rules for mapping complex objects are as follows:
 </project>
 ```
 
+A bean can expose an adder for repeated child elements without a
+collection wrapper. For example, a fileset bean with a public
+`addInclude(String)` method can accept:
+
+```xml
+<fileset>
+  <directory>src/demo</directory>
+  <include>Foo*</include>
+  <include>Bar*</include>
+</fileset>
+```
+
+The configurator calls the adder for each `include` element.
+Adders must be public, non-static and take one argument.
+Avoid overloading adders with the same name.
+When using this form, keep it consistent across inherited configurations.
+Maven merges the XML structure without considering the bean's Java types.
+
 #### Mapping Collection Types
 
 The configuration mapping mechanism can easily deal with most collections so let's go through a few examples to show you how it's done:
