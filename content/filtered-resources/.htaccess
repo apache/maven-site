@@ -38,7 +38,7 @@ Redirect Permanent /guides/mini/guide-central-repository-upload.html /repository
 Redirect Permanent /guides/development/guide-m2-development.html /guides/development/guide-maven-development.html
 Redirect Permanent /guides/development/guide-building-m2.html /guides/development/guide-building-maven.html
 Redirect Permanent /faq.html /general.html
-Redirect Permanent /developers/release/pmc-release-process.html /developers/release/releasing.html
+Redirect Permanent /developers/release/pmc-release-process.html /developers/release/
 Redirect Permanent /development-process.html /archives/maven-1.x/development-process.html
 Redirect Permanent /welcome-to-new-committers.html /developers/welcome-to-new-committers.html
 
