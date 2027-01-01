@@ -20,6 +20,7 @@ package org.apache.maven.site.check;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -65,14 +66,16 @@ import org.jsoup.nodes.Element;
  * of maven.apache.org that other builds write is not followed further: the component sites that
  * the {@code components.links} files link in (the plugins, {@code /ref/} and the others), and
  * {@code download.cgi}. An address that a {@code Redirect gone} rule matches was retired on purpose:
- * it is listed, not counted as broken.
+ * it is listed, not counted as broken. One that a rule with another status matches, such as
+ * {@code Redirect 404}, is broken.
  */
 public class Addresses {
     private static final String HOST = "maven.apache.org";
     private static final String HTACCESS = "content/filtered-resources/.htaccess";
     private static final String LIST = "src/published-addresses.txt";
     private static final String HOWTO = "https://maven.apache.org/developers/website/move-a-page.html";
-    private static final Pattern ABSOLUTE = Pattern.compile("^https?://([^/]+)(/.*)?$");
+    private static final Pattern ABSOLUTE =
+            Pattern.compile("^(https?)://([^/:]+)(?::(\\d+))?(/.*)?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern GROUP = Pattern.compile("\\$(\\d)");
     private static final int MAX_HOPS = 10;
     private static final List<String> HEADER = List.of(
@@ -87,7 +90,9 @@ public class Addresses {
         Pattern regex;
         String prefix;
         String target;
-        boolean gone;
+        /** The status the server answers with instead of redirecting: 410 for gone; 0 for a redirect. */
+        int status;
+
         String source;
 
         /** The address this rule sends path to, or null when it does not match. */
@@ -97,7 +102,7 @@ public class Addresses {
                 if (!match.find()) {
                     return null;
                 }
-                if (gone) {
+                if (status != 0) {
                     return "";
                 }
                 Matcher reference = GROUP.matcher(target);
@@ -115,7 +120,7 @@ public class Addresses {
             if (!matches) {
                 return null;
             }
-            return gone ? "" : target + path.substring(prefix.length());
+            return status != 0 ? "" : target + path.substring(prefix.length());
         }
     }
 
@@ -195,7 +200,13 @@ public class Addresses {
             rule.source = label + ": " + line.trim();
             if ((directive.equals("redirect") || directive.equals("redirectmatch"))
                     && words[next].matches("(?i)permanent|temp|seeother|gone|\\d{3}")) {
-                rule.gone = words[next].equalsIgnoreCase("gone") || words[next].equals("410");
+                String status = words[next];
+                if (status.equalsIgnoreCase("gone")) {
+                    rule.status = 410;
+                } else if (status.matches("\\d{3}") && !status.startsWith("3")) {
+                    // any status but a redirect comes without a target
+                    rule.status = Integer.parseInt(status);
+                }
                 next++;
             }
             if (next >= words.length) {
@@ -207,7 +218,7 @@ public class Addresses {
                 rule.prefix = words[next];
             }
             rule.target = next + 1 < words.length ? words[next + 1] : null;
-            if (rule.target == null && !rule.gone) {
+            if (rule.target == null && rule.status == 0) {
                 continue;
             }
             list.add(rule);
@@ -236,9 +247,11 @@ public class Addresses {
         while (true) {
             path = normalize(path);
             String next = null;
+            Rule matched = null;
             for (Rule rule : rulesFor(path)) {
                 next = rule.apply(path);
                 if (next != null) {
+                    matched = rule;
                     outcome.hops.add(rule.source);
                     break;
                 }
@@ -250,8 +263,12 @@ public class Addresses {
                 outcome.problem = "redirects in a loop";
                 return outcome;
             }
-            if (next.isEmpty()) {
+            if (matched.status == 410) {
                 outcome.gone = true;
+                return outcome;
+            }
+            if (matched.status != 0) {
+                outcome.problem = "is answered with HTTP status " + matched.status;
                 return outcome;
             }
             // the browser keeps the anchor of the link, unless the redirect gives one of its own
@@ -266,12 +283,14 @@ public class Addresses {
             }
             Matcher absolute = ABSOLUTE.matcher(next);
             if (absolute.matches()) {
-                if (!absolute.group(1).equals(HOST)) {
+                String port = absolute.group(3);
+                String defaultPort = absolute.group(1).equalsIgnoreCase("https") ? "443" : "80";
+                if (!absolute.group(2).equalsIgnoreCase(HOST) || port != null && !port.equals(defaultPort)) {
                     outcome.outside = true;
                     outcome.path = next;
                     return outcome;
                 }
-                next = absolute.group(2) == null ? "/" : absolute.group(2);
+                next = absolute.group(4) == null ? "/" : absolute.group(4);
             }
             path = next;
         }
@@ -293,7 +312,7 @@ public class Addresses {
                         ? "does not exist, and no redirect leads away from it"
                         : "leads to " + path + ", which does not exist";
             }
-        } else if (outcome.anchor != null && !idsOf(path).contains(outcome.anchor)) {
+        } else if (outcome.anchor != null && !hasAnchor(idsOf(path), outcome.anchor)) {
             outcome.problem = "leads to " + path + "#" + outcome.anchor + ", which lacks that anchor";
         }
         return outcome;
@@ -343,6 +362,22 @@ public class Addresses {
     /** The ids of a page of the build that a link could point at, of its frame too; none for other files. */
     private Set<String> idsOf(String path) {
         return allIds.getOrDefault(path, Set.of());
+    }
+
+    /**
+     * True when a browser finds the anchor of a redirect among ids: an empty anchor is the top of the
+     * page, and an anchor that matches no id as it is, is tried again percent-decoded.
+     */
+    static boolean hasAnchor(Set<String> ids, String anchor) {
+        if (anchor.isEmpty() || ids.contains(anchor)) {
+            return true;
+        }
+        try {
+            // URLDecoder would turn + into a space, which percent-decoding does not
+            return ids.contains(URLDecoder.decode(anchor.replace("+", "%2B"), StandardCharsets.UTF_8));
+        } catch (IllegalArgumentException malformed) {
+            return false;
+        }
     }
 
     /** The ids under root that a link could point at: an id, or the name of an a element. */
