@@ -19,9 +19,9 @@ under the License.
 
 # Moving or Removing a Page
 
-Links to maven.apache.org live in bookmarks, answers on forums, other sites, and Maven's own messages. Every page and every section anchor the site has published is listed in `src/published-addresses.txt`, and `mvn site` fails when one of them no longer leads to its page or anchor. The Verify Site workflow runs it on every pull request.
+Links to maven.apache.org live in bookmarks, answers on forums, other sites, and Maven's own messages. Every page and every section anchor the site has published is listed in `src/published-addresses.txt`, and `mvn site` fails when one of them no longer leads to its page or anchor. The Verify Site workflow runs on every pull request.
 
-Run it yourself with `mvn clean site`. Without `clean`, `target/site` keeps the pages of the previous build, and a page you moved still seems to be at its old address.
+Run the check yourself with `mvn clean site`. Without `clean`, `target/site` keeps the pages of the previous build, and a page you moved still seems to be at its old address.
 
 This page shows what to do for each kind of change.
 

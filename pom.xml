@@ -74,7 +74,12 @@
     <version.plantuml-maven-plugin>0.4.16</version.plantuml-maven-plugin>
     <!-- required by plantuml-m-p 0.3 -->
     <minimalJavaBuildVersion>17</minimalJavaBuildVersion>
-    <!-- check, or record to add the addresses of new pages to src/published-addresses.txt -->
+    <!--
+      Mode of the address check that runs in the site phase (the exec-maven-plugin execution
+      "addresses"). check fails the build when an address or anchor in src/published-addresses.txt
+      leads nowhere. record first adds the addresses and anchors of new pages to that list, then
+      checks; run mvn clean site -Daddresses=record after adding a page.
+    -->
     <addresses>check</addresses>
   </properties>
 
