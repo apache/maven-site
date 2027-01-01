@@ -365,6 +365,126 @@ public class MyQueryMojo extends AbstractMojo {
 
 The property annotation for each parameter tells Maven which setter and getter to use when the field's name does not match the name of the parameter in the plugin configuration.
 
+Registering Generated Artifacts
+-------------------------------
+
+If your plugin generates a file that other modules of the same build should be able to use as a dependency, writing the file to the `target` directory is not enough. The mojo also has to register the file with the project. Maven uses this information to resolve dependencies between the modules of a [multi-module build](../mini/guide-multiple-modules.html) (the reactor), and the Install and Deploy plugins use it to find the files to process.
+
+There are two kinds of artifacts:
+
+- The **main artifact** is the one described by the project's own coordinates and packaging. There is only one per project, so only the plugin which is responsible for the packaging should set it.
+- **Attached artifacts** are additional files, which are distinguished from the main artifact by their type and, usually, a classifier.
+
+Always register the generated file, not the directory which contains it.
+
+#[[### Using the Maven 3 API]]#
+
+Set the file of the main artifact with `project.getArtifact().setFile(...)` and add further artifacts with `MavenProjectHelper`:
+
+```java
+package sample.plugin;
+
+import java.io.File;
+
+import javax.inject.Inject;
+
+import org.apache.maven.plugin.AbstractMojo;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
+import org.apache.maven.project.MavenProject;
+import org.apache.maven.project.MavenProjectHelper;
+
+@Mojo(name = "generate", defaultPhase = LifecyclePhase.PACKAGE)
+public class GenerateMojo extends AbstractMojo {
+
+    @Parameter(defaultValue = "${esc.d}{project}", readonly = true, required = true)
+    private MavenProject project;
+
+    @Parameter(defaultValue = "${esc.d}{project.build.directory}/generated.jar")
+    private File mainFile;
+
+    @Parameter(defaultValue = "${esc.d}{project.build.directory}/generated-dist.zip")
+    private File distributionFile;
+
+    private final MavenProjectHelper projectHelper;
+
+    @Inject
+    public GenerateMojo(MavenProjectHelper projectHelper) {
+        this.projectHelper = projectHelper;
+    }
+
+    @Override
+    public void execute() {
+        // ... generate both files ...
+
+        // main artifact
+        project.getArtifact().setFile(mainFile);
+
+        // attached artifact with type "zip" and classifier "dist"
+        projectHelper.attachArtifact(project, "zip", "dist", distributionFile);
+    }
+}
+```
+
+#[[### Using the Maven 4 API]]#
+
+Plugins which use the new Maven 4 API (`org.apache.maven.api`) have no access to `MavenProject` and `MavenProjectHelper`. They set the path of the main artifact with `Session.setArtifactPath(...)` and add further artifacts with the `ProjectManager` service:
+
+```java
+package sample.plugin;
+
+import java.nio.file.Path;
+
+import org.apache.maven.api.ProducedArtifact;
+import org.apache.maven.api.Project;
+import org.apache.maven.api.Session;
+import org.apache.maven.api.di.Inject;
+import org.apache.maven.api.plugin.MojoException;
+import org.apache.maven.api.plugin.annotations.Mojo;
+import org.apache.maven.api.plugin.annotations.Parameter;
+import org.apache.maven.api.services.ProjectManager;
+
+@Mojo(name = "generate", defaultPhase = "package")
+public class GenerateMojo implements org.apache.maven.api.plugin.Mojo {
+
+    @Inject
+    private Session session;
+
+    @Inject
+    private Project project;
+
+    @Parameter(defaultValue = "${esc.d}{project.build.directory}/generated.jar")
+    private Path mainFile;
+
+    @Parameter(defaultValue = "${esc.d}{project.build.directory}/generated-dist.zip")
+    private Path distributionFile;
+
+    @Override
+    public void execute() {
+        // ... generate both files ...
+
+        // main artifact
+        ProducedArtifact mainArtifact = project.getMainArtifact()
+                .orElseThrow(() -> new MojoException("The project has no main artifact"));
+        session.setArtifactPath(mainArtifact, mainFile);
+
+        // attached artifact with extension "zip" and classifier "dist"
+        ProducedArtifact distribution = session.createProducedArtifact(
+                project.getGroupId(), project.getArtifactId(), project.getVersion(), "dist", "zip", null);
+        session.getService(ProjectManager.class).attachArtifact(project, distribution, distributionFile);
+    }
+}
+```
+
+**Note**: The Maven 4 API is not final before the release of Maven 4.0.0 and may still change.
+
+#[[### Choosing the Lifecycle Phase]]#
+
+An artifact is only registered once the mojo has been executed. If the mojo is bound to the `package` phase, a build which stops earlier, for example `mvn process-test-classes`, does not execute it. In this case Maven falls back to the `target/classes` directory for some dependency types, such as `jar`. For other types, such as `zip`, dependency resolution fails unless the artifact is available from a repository. Run at least `mvn package`, or bind the mojo to an earlier [phase](../introduction/introduction-to-the-lifecycle.html) if other modules need the artifact before that.
+
+Forgetting to register a generated JAR file does not necessarily break the build: dependent modules may silently get `target/classes` instead of the generated file.
+
 Plugin Documentation
 --------------------
 
