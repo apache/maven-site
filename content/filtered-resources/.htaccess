@@ -86,8 +86,9 @@ Redirect Permanent /shared-archives/maven-archiver-LATEST/examples/manifestFile.
 Redirect Permanent /shared-archives/maven-archiver-LATEST/examples/manifestSections.html /guides/mini/guide-manifest.html#Manifest_Sections
 
 RedirectMatch ^/maven2/(.*)$ /$1
+Redirect Permanent /reference/maven-classloading.html /guides/mini/guide-maven-classloading.html
 RedirectMatch ^/reference/(.*)$ /archives/maven-1.x/reference/$1
-RedirectMatch ^/maven-1.x/reference/plugins/(.*)$ /archives/maven-1.x/plugins/$1
+RedirectMatch ^/maven-1.x/reference/plugins/(.*)$ /archives/maven-1.xx/plugins/$1
 RedirectMatch ^/maven-aether-provider/(.*)$ /ref/${currentStableVersion}/maven-aether-provider/$1
 RedirectMatch ^/maven-artifact/(.*)$ /ref/${currentStableVersion}/maven-artifact/$1
 RedirectMatch ^/maven-compat/(.*)$ /ref/${currentStableVersion}/maven-compat/$1

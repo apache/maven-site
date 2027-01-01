@@ -1,0 +1,86 @@
+/'
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+'/
+@startuml
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor #2F5C8F
+}
+skinparam collections {
+  BackgroundColor White
+  BorderColor #2F5C8F
+}
+skinparam package {
+  BackgroundColor #F8F8F8
+  BorderColor #999999
+}
+
+together {
+  package "Maven Core and Core Extensions classloaders" as CorePkg {
+    rectangle "ClassWorlds\nBootstrap" as Bootstrap
+    rectangle "Maven\nCore" as Core
+    rectangle "Maven\nExtensions" as MavenExt
+    collections "Maven Core\nExtension" as CoreExt
+    rectangle "Maven\nAPI" as CoreAPI
+
+    note right of Bootstrap : $M2_HOME/boot/plexus-classworlds-*.jar
+    note right of Core : $M2_HOME/lib/ext/*.jar, $M2_HOME/lib/*.jar
+
+    Bootstrap <-- Core
+    Core <-- MavenExt
+    Core <-- CoreExt
+    MavenExt .right.> CoreExt
+    MavenExt <.. CoreAPI
+  }
+
+  package "Legend" as LegendPkg {
+    rectangle "Parent" as Parent
+    rectangle "Child" as Child
+    rectangle "Exporter" as Exporter
+    rectangle "Importer" as Importer
+
+    Parent <-- Child
+    Exporter <.. Importer
+  }
+}
+
+together {
+  package "Project with build extensions" as ExtProjPkg {
+    rectangle "Maven API" as ExtAPI
+    rectangle "Project" as Project
+    collections "Build\nExtension" as BuildExt
+    collections "Plugin" as ExtPlugin
+
+    ExtAPI <-- Project
+    ExtAPI <.. BuildExt
+    Project .right.> BuildExt
+    Project <.. ExtPlugin
+  }
+
+  package "Simple project plugins" as SimpleProjPkg {
+    rectangle "Maven API" as SimpleAPI
+    collections "Plugin" as SimplePlugin
+
+    SimpleAPI <.. SimplePlugin
+  }
+}
+
+CorePkg -[hidden]down- ExtProjPkg
+LegendPkg -[hidden]down- SimpleProjPkg
+@enduml
