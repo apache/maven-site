@@ -39,25 +39,30 @@ The `release:prepare` goal will:
 3. Modify and commit release information into the _pom.xml_ file.
 4. Tag the entire project source tree with the new tag name.
 
-The following example shows how to run the `release:prepare` goal with a Subversion SCM. The commandline example directs the plugin to locate a Subversion SCM on a local file system.
+The `release:prepare` goal requires the location of the project's SCM. It reads this location from the `<scm>` section of the project's _pom.xml_ file, as shown below.
+
+The following example shows how to run the `release:prepare` goal with a Subversion SCM on a local file system.
 
 ```
 mvn release:prepare \
-        -Dproject.scm.developerConnection=scm:svn:file:///D:/subversion_data/repos/my_repo/my-app-example/trunk \
         -DtagBase=file:///D:/subversion_data/repos/my_repo/my-app-example/tags
 ```
 
-When using the `release:prepare` goal, the user must supply maven with information regarding the current location of the project's SCM. In the previous example maven was supplied with the current location of the development trunk and the new location to record tagged instances of the project.
+The goal uses the following information:
 
-- **project.scm.developerConnection**
+- **developerConnection**
 
-  The current location of the development trunk. A valid SCM URL format appropriate to the SCM provider. The "SCM:Provider:" prefix is used to determine the provider being used.
+  The current location of the development trunk, defined in the `<scm>` section of the _pom.xml_ file. A valid SCM URL format appropriate to the SCM provider. The "SCM:Provider:" prefix is used to determine the provider being used. If `developerConnection` is not defined, the value of `connection` is used instead.
 
-- **tagbase**
+- **tagBase**
 
-  The new location to record a tagged release. A valid SCM URL format appropriate to the SCM provider without the "SCM:Provider:" prefix.
+  The new location to record a tagged release. A valid SCM URL format appropriate to the SCM provider without the "SCM:Provider:" prefix. This parameter is only used for Subversion and only needed if the project does not use the standard layout (_trunk_, _tags_ and _branches_).
 
-The previous goal parameters can be supplied while executing maven on the commandline, (as shown in the previous example) or they can be defined and maintained within the project's _pom.xml_ file. The location of the current development trunk is defined within the _pom.xml_ file in the following form:
+The `tagBase` parameter can be supplied on the commandline (as shown in the previous example), or it can be defined within the project's _pom.xml_ file.
+
+**Note:** The `release:prepare` goal has no commandline parameter for the location of the development trunk. Setting `-Dproject.scm.developerConnection` does not change the value defined in the _pom.xml_ file.
+
+The location of the current development trunk is defined within the _pom.xml_ file in the following form:
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -163,7 +168,7 @@ The following example shows how to run the `release:perform` goal from the comma
 mvn release:perform
 ```
 
-The `release:perform` goal requires a file called _release.properties_ to be present within the project root directory. The _release.properties_ file is constructed during the execution of the `release:prepare` goal and contains all the information needed to locate and extract the correctly tagged version of the project. Shown below is an example of the contents that can appear within an instance of the _release.properties_ file.
+By default, the `release:perform` goal uses a file called _release.properties_ within the project root directory. The _release.properties_ file is constructed during the execution of the `release:prepare` goal and contains all the information needed to locate and extract the correctly tagged version of the project. Shown below is an example of the contents that can appear within an instance of the _release.properties_ file.
 
 **Note:** The location of the _release.properties_ file is under review and could be moved to the target directory.
 
@@ -185,6 +190,17 @@ checkpoint.check-in-development-version=OK
 ```
 
 The _release.properties_ file is created while preparing the release. By default the file gets deleted after a successful release.
+
+If the _release.properties_ file is not available, run the goal within the project root directory and supply the location of the tagged version with the `connectionUrl` parameter:
+
+```
+mvn release:perform \
+        -DconnectionUrl=scm:svn:file:///D:/subversion_data/repos/my_repo/my-app-example/tags/1.0
+```
+
+Without this parameter, the plugin uses the location defined in the _pom.xml_ file, which is usually the development trunk and not the tagged version.
+
+For more information, see the [usage page of the Maven Release Plugin](/maven-release/maven-release-plugin/usage.html).
 
 During the execution of the `release:perform` goal, Maven executes the project's entire build lifecycle. The tagged project source code is extracted, compiled, tested, documented, and deployed. An instance of the release artifact is deployed to the machine's local repository. An another instance of the release can be deployed to a remote repository by configuring the _distributionManagement_ element within the _pom.xml_ file.
 
