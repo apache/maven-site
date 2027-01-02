@@ -249,6 +249,15 @@ Keep in mind that the root directory of the whole project (when considering mult
 subproject's own base directory, which is accessible via the `${basedir}` property for use in POM
 files and will always have a value.
 
+For example, consider a build with a root POM in `repo/` and a module
+in `repo/service/`. When running Maven from the root, the module's
+`${project.basedir}` points to `repo/service` and `${session.topDirectory}`
+points to `repo`. Running Maven with `-f service/pom.xml` makes the module
+the top project for that invocation. If `repo/` is marked as the root,
+`${session.rootDirectory}` still points to `repo`.
+A plugin can use the project base directory for module-local inputs and the
+session root directory for shared inputs, provided the root is declared.
+
 **Note:** In the past, some people "hacked" workarounds for the `rootDirectory` properties, mostly by using internal
 properties.
 Starting with Maven 4 those properties were removed or marked as deprecated.
